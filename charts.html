@@ -30,7 +30,7 @@
   <link rel="preload" href="resources/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-26c">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-26d">
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && CSS.supports('height', '1svh') && [].findLast) document.documentElement.classList.add('pin')</script>
 </head>
 <body class="product-page charts-page" style="--c:#021255;--c-deep:#021255">
@@ -79,19 +79,6 @@
       <div class="cx-line">
         <p><span class="cx-line-k">The code</span><code id="cx-code" aria-live="polite">chart.setData(bars)</code></p>
         <p class="cx-note"><span class="cx-hint">Drag to move. Click the chart, then scroll to zoom. </span>Sample data, not market prices.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cx-free" id="free">
-    <div class="wrap">
-      <h2>Free for commercial use, with attribution</h2>
-      <div class="cx-terms">
-        <p class="cx-big">Use SSPART Charts in any product, including ones you sell. There are no licence fees, paid tiers, API keys or user limits.</p>
-        <div class="cx-cond">
-          <span class="cx-badge"><img src="resources/brand/favicon.svg" alt="SSPART logo" width="24" height="23"></span>
-          <p><b>Credit SSPART on your charts</b> Keep the SSPART logo visible on each screen that shows a chart, linked to our website. The ready-made components include it by default.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -239,10 +226,20 @@ export function Chart() {
         <details><summary>Does it send our users' data to SSPART?</summary><p>No. The charts run in your app and read from your data source. Layouts and drawings are saved wherever you choose.</p></details>
         <details><summary>Can SSPART connect it for us?</summary><p>Yes, as paid engineering work. We can connect your data and broker, match your brand and build the screens around the charts. <a href="contact.html?product=SSPART%20Charts">Tell us what you're building</a>.</p></details>
       </div>
-      <div class="a-end cx-end">
-        <h2>Give your users a full trading chart</h2>
-        <div class="cx-actions"><button type="button" class="cx-copy" data-copy="npm install @sspart/charts"><code>npm install @sspart/charts</code><span>Copy</span></button><a class="btn" href="contact.html?product=SSPART%20Charts">Talk to us</a></div>
+    </div>
+  </section>
+
+  <section class="cx-free" id="free">
+    <div class="wrap">
+      <h2>Free for commercial use, with attribution</h2>
+      <div class="cx-terms">
+        <p class="cx-big">Use SSPART Charts in any product, including ones you sell. There are no licence fees, paid tiers, API keys or user limits.</p>
+        <div class="cx-cond">
+          <span class="cx-badge"><img src="resources/brand/favicon.svg" alt="SSPART logo" width="24" height="23"></span>
+          <p><b>Credit SSPART on your charts</b> Keep the SSPART logo visible on each screen that shows a chart, linked to our website. The ready-made components include it by default.</p>
+        </div>
       </div>
+      <div class="cx-actions cx-end"><button type="button" class="cx-copy" data-copy="npm install @sspart/charts"><code>npm install @sspart/charts</code><span>Copy</span></button><a class="btn" href="contact.html?product=SSPART%20Charts">Talk to us</a></div>
     </div>
   </section>
 </main>

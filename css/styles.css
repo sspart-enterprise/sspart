@@ -1699,7 +1699,7 @@ main > .sv-film:first-child { margin-top: calc(-1 * var(--head-h, 72px) - 1px); 
 .cx-cond b { display: block; color: var(--text); font-size: 1.1rem; }
 .cx-badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); background: #fff; }
 /* screenshots: the terminal widest, then rows, then a pair */
-.charts-page main > .cx-inside { padding-top: 0; }
+.charts-page main > .cx-free { padding-top: 0; }
 .cx-shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 70px -50px rgb(2 18 85 / 0.5); }
 .cx-row { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: center; margin-top: clamp(64px, 8vw, 120px); }
 .cx-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr); } .cx-row.flip .cx-copytext { order: 2; }
@@ -1737,7 +1737,7 @@ main > .sv-film:first-child { margin-top: calc(-1 * var(--head-h, 72px) - 1px); 
 .cx-tabs [role="tabpanel"]:not([hidden]) { display: grid; gap: 14px; justify-items: start; } .cx-tabs pre { width: 100%; box-sizing: border-box; }
 .cx-tabs .cx-copy { border-radius: 24px; }
 .cx-more { margin-top: 28px; font-weight: 700; } .cx-more a { text-underline-offset: 4px; }
-.cx-end { align-items: end; }
+.cx-end { margin-top: 48px; }
 @media (max-width: 900px) {
   .cx-intro, .cx-terms, .cx-split, .cx-row, .cx-row.flip, .cx-pair { grid-template-columns: minmax(0, 1fr); }
   .cx-row.flip .cx-copytext { order: 0; }
