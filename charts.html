@@ -195,7 +195,8 @@ chart.use(drawings());
 chart.setData(bars);     <i>// [{ t, o, h, l, c, v }], t in unix seconds</i>
 chart.update(liveBar);   <i>// the same t changes the last bar, a newer t adds one</i>
 chart.plugin('studies').add('rsi', { length: 14 });</code></pre><p class="cx-fine">If you leave out the locale and time zone, numbers and times are written for India. If you use the engine on its own, add the linked SSPART logo on or next to the chart.</p></div>
-        <div role="tabpanel" id="p-native" aria-labelledby="t-native" hidden><button type="button" class="cx-copy" data-copy="npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store"><code>npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store</code><span>Copy</span></button><pre tabindex="0"><code>import { SspartTradingChart } from '@sspart/charts/native';
+        <div role="tabpanel" id="p-native" aria-labelledby="t-native" hidden><button type="button" class="cx-copy" data-copy="npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store"><code>npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store</code><span>Copy</span></button><pre tabindex="0"><code>import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SspartTradingChart } from '@sspart/charts/native';
 import { feed } from './feed';
 
 export function Chart() {
@@ -206,6 +207,7 @@ export function Chart() {
       interval="5m"
       locale="en-US"               <i>// how numbers and dates are written</i>
       timeZone="America/New_York"
+      insets={useSafeAreaInsets()} <i>// keeps clear of the clock and notch</i>
     /&gt;
   );
 }</code></pre><p class="cx-fine">If you leave out the locale and time zone, numbers and times are written for India.</p></div>
@@ -307,7 +309,7 @@ export function Chart() {
   n.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
 </script>
 <script src="js/page.js?v=2026-11-11c"></script>
-<script type="module" src="js/charts-demo.js?v=2026-12-26f"></script>
+<script type="module" src="js/charts-demo.js?v=2026-12-26g"></script>
 <script src="js/consent.js?v=2026-11-11a" defer></script>
 </body>
 </html>
