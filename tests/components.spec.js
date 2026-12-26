@@ -60,10 +60,22 @@ test('dhequest page gallery: every tab shows its real screenshot and address', a
 
 test('fit picker: every option recommends a product with a matching enquiry link', async ({ page }) => {
   const opts = page.locator('.fit-options button');
+  // each choice and its answer, products people can use today first
+  const expected = [['engineering team', 'Atlas'], ['trade the markets', 'DheQuest'], ['charts in my product', 'SSPART Charts'], ['campaigns', 'Synvord'], ['hospital', 'Synvord'],
+    ['school', 'Synvord'], ['stores', 'Synvord'], ['hotel', 'Synvord'], ['restaurant', 'Synvord'], ['from scratch', 'Custom engineering']];
+  await expect(opts).toHaveCount(expected.length);
+  await expect(page.locator('.fit-answer h3')).toHaveText('Atlas');
   for (let i = 0; i < await opts.count(); i++) {
     await opts.nth(i).scrollIntoViewIfNeeded();
     await opts.nth(i).click();
     const name = await page.locator('.fit-answer h3').textContent();
+    await expect(opts.nth(i)).toContainText(expected[i][0]);
+    expect(name).toBe(expected[i][1]);
+    if (name === 'SSPART Charts') { // free: its button opens the page, and the second one the form
+      await expect(page.locator('.fit-answer .btn-solid')).toHaveAttribute('href', 'charts.html');
+      await expect(page.locator('.fit-answer .btn:not(.btn-solid)')).toHaveAttribute('href', 'contact.html?product=SSPART%20Charts');
+      continue;
+    }
     const cta = page.locator('.fit-answer .btn-solid');
     expect(await cta.getAttribute('href')).toMatch(/^contact\.html\?product=/);
     expect(await cta.textContent(), 'a/an before a vowel').not.toMatch(/\ba [AEIOU]/);
@@ -112,9 +124,9 @@ test('back-to-top: hidden while reading down, offered when scrolling up, arrow c
   expect(off, 'arrow offset from centre').toBeLessThanOrEqual(0.5);
 });
 
-test('our story: founded, then DheQuest, Atlas and Synvord in order, with no Atlas prices on the home page', async ({ page }) => {
-  expect(await page.locator('#company .timeline time').allTextContents()).toEqual(['2019', '2022', '2025', '2026']);
-  expect(await page.locator('#company .timeline h3').allTextContents()).toEqual(['SSPART founded', 'DheQuest', 'Atlas', 'Synvord']);
+test('our story: founded, then DheQuest, Atlas, SSPART Charts and Synvord in order, with no Atlas prices on the home page', async ({ page }) => {
+  expect(await page.locator('#company .timeline time').allTextContents()).toEqual(['2019', '2022', '2025', '2026', '2026']);
+  expect(await page.locator('#company .timeline h3').allTextContents()).toEqual(['SSPART founded', 'DheQuest', 'Atlas', 'SSPART Charts', 'Synvord']);
   await expect(page.locator('main')).not.toContainText('Experts Jar');
   await expect(page.locator('main')).not.toContainText('$19');
 });
@@ -139,7 +151,7 @@ test('cookie panel: closed without choosing, it stays closed on the next page, a
 });
 
 test('the first section sits flush under the header, with no strip of page showing above it', async ({ page }) => {
-  for (const url of ['/', '/atlas.html', '/synvord.html', '/dhequest.html', '/services.html']) {
+  for (const url of ['/', '/atlas.html', '/synvord.html', '/dhequest.html', '/charts.html', '/services.html']) {
     await page.goto(url);
     expect(await page.evaluate(() => document.querySelector('main').firstElementChild.getBoundingClientRect().top), url).toBe(0);
   }
@@ -172,4 +184,116 @@ test('screenshots open full size, uncropped, and close with a click or Esc', asy
   await expect(box).toBeVisible();
   await box.click({ position: { x: 5, y: 5 } });
   await expect(box).toBeHidden();
+});
+
+// ---- SSPART Charts page ----
+const openCharts = async page => {
+  await page.goto('/charts.html');
+  await expect(page.locator('.cx-chart')).toHaveAttribute('data-state', 'live', { timeout: 15000 });
+  await page.evaluate(() => document.querySelector('.cc')?.remove()); // the cookie panel sits over the chart
+};
+// A coarse fingerprint of everything drawn, to tell one picture from another
+const picture = page => page.locator('.cx-chart canvas').evaluateAll(cs => cs.map(c => {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let h = 0; for (let i = 0; i < d.length; i += 4 * 31) h = (h * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7) | 0;
+  return h;
+}).join());
+
+test.describe('charts page', () => {
+  test.use({ reducedMotion: 'reduce' }); // no live prices, so only the controls change the picture
+
+  test('every control changes the live chart and shows the code that did it', async ({ page }) => {
+    await openCharts(page);
+    const code = page.locator('#cx-code');
+    for (const [sel, text] of [['[data-type=heikin]', "type: 'heikin'"], ['[data-type=area]', "type: 'area'"], ['[data-study=macd]', ".add('macd', { fast: 12, slow: 26, signal: 9 })"], ['[data-study=rsi]', '.remove(id)'], ['[data-locale=de-DE]', "locale: 'de-DE', timeZone: 'Europe/Berlin'"], ['[data-dark]', 'setTheme(dark)']]) {
+      const before = await picture(page);
+      await page.locator(sel).click();
+      await expect(code).toContainText(text);
+      await expect.poll(() => picture(page), { message: sel }).not.toBe(before);
+    }
+    await expect(page.locator('[data-study=rsi]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('[data-study=macd]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('a trend line can be drawn, and the tool puts itself away', async ({ page }) => {
+    await openCharts(page);
+    const tool = page.locator('[data-draw=trend]');
+    await tool.click();
+    await expect(tool).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('.cx-chart').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const b = await page.locator('.cx-chart').boundingBox(), before = await picture(page);
+    await page.mouse.click(b.x + b.width * 0.3, b.y + b.height * 0.3);
+    await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * 0.4);
+    await page.mouse.click(b.x + b.width * 0.6, b.y + b.height * 0.5);
+    await expect(tool).toHaveAttribute('aria-pressed', 'false');
+    expect(await picture(page)).not.toBe(before);
+  });
+
+  test('the chart carries the linked SSPART mark, as its licence asks', async ({ page }) => {
+    await openCharts(page);
+    const mark = page.locator('.cx-chart .cx-mark');
+    await expect(mark).toBeVisible();
+    await expect(mark).toHaveAttribute('href', 'https://sspart-enterprise.com');
+    expect((await mark.locator('img').boundingBox()).width).toBeGreaterThanOrEqual(24);
+  });
+
+  test('the page scrolls past the chart instead of being caught by it', async ({ page, isMobile }) => {
+    await openCharts(page);
+    expect(await page.locator('.cx-chart .cx-host > *').first().evaluate(e => getComputedStyle(e).touchAction)).toBe('pan-y');
+    if (isMobile) return; // touch screens have no wheel
+    const b = await page.locator('.cx-chart').boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + 100);
+    await page.mouse.wheel(0, 300);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
+  });
+
+  test('a chart in use takes the wheel to zoom, and gives it back when the pointer leaves', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'touch screens have no wheel');
+    await openCharts(page);
+    await page.locator('#cx-load').click();
+    await expect(page.locator('.cx-million')).toHaveAttribute('data-state', 'live', { timeout: 30000 });
+    const picture = sel => page.locator(`${sel} canvas`).first().evaluate(c => c.toDataURL());
+    for (const sel of ['.cx-million', '.cx-chart']) {
+      await page.locator(sel).evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const b = await page.locator(sel).boundingBox(), y = await page.evaluate(() => scrollY);
+      await page.mouse.click(b.x + b.width / 2, b.y + b.height / 3);
+      const before = await picture(sel);
+      await page.mouse.wheel(0, 200);
+      await expect.poll(() => picture(sel), { message: `${sel} zooms` }).not.toBe(before);
+      expect(await page.evaluate(() => scrollY), 'the page stays put').toBe(y);
+      await page.mouse.move(b.x + b.width / 2, b.y - 20); // out, and back in without a click
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 3);
+      await page.mouse.wheel(0, -150);
+      await expect.poll(() => page.evaluate(() => scrollY), { message: 'the page scrolls again' }).toBeLessThan(y);
+    }
+  });
+
+  test('if the chart cannot load, its picture stays and the controls go', async ({ page }) => {
+    await page.route('**/vendor/sspart-charts.js*', r => r.abort());
+    await page.goto('/charts.html');
+    await expect(page.locator('.cx-demo')).toHaveClass(/no-chart/, { timeout: 15000 });
+    await expect(page.locator('.cx-still')).toBeVisible();
+    await expect(page.locator('.cx-tools')).toBeHidden();
+  });
+
+  test('a million bars load on request, and the time taken is shown', async ({ page }) => {
+    await openCharts(page);
+    await page.locator('#cx-load').click();
+    await expect(page.locator('#cx-result')).toHaveText(/This device loaded and drew 1,000,000 bars in [\d,]+ ms/, { timeout: 30000 });
+    await expect(page.locator('.cx-million .cx-mark')).toBeVisible();
+  });
+
+  test('install commands copy, and the code tabs work by click and by arrow key', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.__copied = t; } } }));
+    await openCharts(page);
+    await page.locator('.cx-hero .cx-copy').click();
+    await expect(page.locator('.cx-hero .cx-copy span')).toHaveText('Copied');
+    expect(await page.evaluate(() => window.__copied)).toBe('npm install @sspart/charts');
+    await page.locator('#t-js').click();
+    await expect(page.locator('#p-js')).toBeVisible();
+    await expect(page.locator('#p-react')).toBeHidden();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#p-native')).toBeVisible();
+    await expect(page.locator('#t-native')).toBeFocused();
+  });
 });

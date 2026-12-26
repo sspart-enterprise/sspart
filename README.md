@@ -20,9 +20,25 @@ See `tests/README.md`; in short: `cd tests && npm install && npm run setup && np
 - `css/styles.css` — all styles; colours are the tokens at the top
 - `privacy.html`, `terms.html`, `cookies.html` — legal pages
 - `atlas.html` — the Atlas detail page behind "Know more": market comparison, pricing. `js/atlas.js` drives its interactive sections and `js/atlas-film.js` its opening film
+- `charts.html` — SSPART Charts, the free chart library. `js/charts-demo.js` runs the live chart on it, `js/vendor/sspart-charts.js` is the engine
 - `contact.html` — enquiry form; visitors need no account
 - `admin.html`, `js/admin.js`, `css/desk.css` — private enquiry desk (sign-in, mobile search, status, comments)
 - `js/config.js` — Supabase URL and publishable key; `js/vendor/supabase.js` is supabase-js 2.118.0
+
+## SSPART Charts page
+
+`js/vendor/sspart-charts.js` is the engine, indicators and drawings of `@sspart/charts` in one file; its first line names the
+version. To refresh it, in an empty folder:
+
+```bash
+npm install @sspart/charts esbuild
+echo "export { createChart, studies, drawings } from '@sspart/charts'" > entry.js
+npx esbuild entry.js --bundle --format=esm --minify --target=es2022 --external:'./more-*' --outfile=sspart-charts.js
+```
+
+Put the version and licence line back at the top. Raise `?v=` on its import in `js/charts-demo.js`. Then check the numbers on the page (indicators, tools, sizes) against the
+new release. The screenshots show the library's own demo with made-up companies and prices: never real ones. Pass
+`locale="en-US"` and `timeZone="UTC"`: without them the library writes numbers and times for India (1,32,918, 1.41L).
 
 ## Enquiry desk setup
 

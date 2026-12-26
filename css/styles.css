@@ -259,7 +259,7 @@ section { padding: 120px 0; }
 .quote figcaption b { display: block; color: var(--text); font-weight: 500; }
 
 /* Story timeline */
-.timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
 .timeline li { padding: 28px 24px 0 0; position: relative; }
 .timeline li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
 .timeline time { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; }
@@ -1647,3 +1647,107 @@ main > .sv-film:first-child { margin-top: calc(-1 * var(--head-h, 72px) - 1px); 
 /* the stats row has three cards: three across, one column on phones (never two plus an orphan) */
 @media (max-width: 900px) { .facts { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 620px) { .facts { grid-template-columns: 1fr; } }
+
+/* ---------- SSPART Charts (charts.html): the page opens on the running chart. White page, brand navy, left-aligned;
+   green and red appear only inside charts ---------- */
+.charts-page main h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 20ch; }
+.charts-page main h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); letter-spacing: -0.035em; }
+.charts-page main > section { padding: clamp(72px, 9vw, 136px) 0; content-visibility: visible; } /* Safari corrects the guessed heights on mouse down, so the page jumped and lost the click */
+.cx-lead { display: grid; gap: 18px; margin-bottom: clamp(32px, 4vw, 56px); }
+.cx-lead p { max-width: 58ch; color: var(--muted); font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+.cx-fine { margin-top: 24px; max-width: 82ch; color: var(--muted); font-size: 0.9rem; }
+/* opening */
+.charts-page main > .cx-hero { padding: calc(var(--head-h, 72px) + clamp(28px, 4vw, 56px)) 0 0; }
+.cx-intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px clamp(32px, 6vw, 110px); align-items: end; }
+.cx-intro h1 { margin: 0; max-width: 13ch; color: var(--c); }
+.cx-intro .lede { margin: 0; max-width: 50ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+.cx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.cx-copy { display: inline-flex; align-items: center; gap: 16px; max-width: 100%; padding: 12px 12px 12px 20px; border: 0; border-radius: 999px; background: var(--c); color: #fff; font: 500 0.95rem var(--font); text-align: left; cursor: pointer; }
+.cx-copy code { overflow-wrap: anywhere; }
+.cx-copy span { flex: none; min-width: 5em; padding: 5px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.16); text-align: center; font-size: 0.85rem; }
+.cx-copy:hover span { background: rgb(255 255 255 / 0.28); }
+.charts-page code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+/* the live chart runs edge to edge */
+.cx-demo { margin-top: clamp(28px, 3.4vw, 48px); border-block: 1px solid var(--line); background: #fff; color: var(--text); }
+.cx-bar, .cx-line { padding: 10px clamp(16px, 4vw, 80px); }
+.cx-tools { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.cx-set { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-tools button { min-height: 36px; padding: 6px 13px; border: 1px solid transparent; border-radius: 8px; background: none; color: inherit; font: 500 0.92rem var(--font); cursor: pointer; }
+.cx-tools button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.cx-tools button[aria-pressed="true"] { background: var(--c); color: #fff; }
+.cx-chart { position: relative; height: clamp(360px, 100svh - 470px, 640px); /* the controls, the chart and its code line share the first screen */ border-block: 1px solid var(--line); overflow: hidden; }
+.cx-host { position: absolute; inset: 0; }
+.cx-still { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.cx-chart[data-state="live"] .cx-still { visibility: hidden; }
+.cx-mark { position: absolute; left: 12px; bottom: 36px; z-index: 3; display: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.1); background: rgb(255 255 255 / 0.85); }
+.cx-mark::after { content: ""; position: absolute; inset: -4px; } /* a finger-sized target */
+[data-state="live"] > .cx-mark { display: grid; }
+.cx-mark img, .cx-badge img { width: 24px; height: auto; }
+.cx-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 28px; min-height: 56px; }
+.cx-line-k { margin-right: 14px; font-weight: 700; }
+.cx-line code { color: var(--c); overflow-wrap: anywhere; }
+.cx-note { color: var(--muted); font-size: 0.9rem; }
+.cx-demo.is-dark { background: #141414; color: #ececec; border-color: #333333; }
+.is-dark .cx-chart { border-color: #333333; } .is-dark .cx-note { color: #a8a8a8; } .is-dark .cx-line code { color: #ececec; }
+.is-dark .cx-tools button[aria-pressed="true"] { background: #ececec; color: #141414; }
+.no-chart .cx-tools, .no-chart .cx-hint, .no-chart .cx-line p:first-child, html:not(.js) :is(.cx-bar, .cx-hint, .cx-million) { display: none; }
+@media (hover: none) { .cx-hint { display: none; } }
+/* what free means */
+.cx-terms { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px clamp(32px, 6vw, 110px); margin-top: 40px; align-items: start; }
+.cx-big { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.4; max-width: 32ch; }
+.cx-cond { display: grid; grid-template-columns: auto 1fr; gap: 18px; color: var(--muted); }
+.cx-cond b { display: block; color: var(--text); font-size: 1.1rem; }
+.cx-badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); background: #fff; }
+/* screenshots: the terminal widest, then rows, then a pair */
+.charts-page main > .cx-free { padding-top: 0; }
+.cx-shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 70px -50px rgb(2 18 85 / 0.5); }
+.cx-row { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: center; margin-top: clamp(64px, 8vw, 120px); }
+.cx-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr); } .cx-row.flip .cx-copytext { order: 2; }
+.cx-copytext p, .cx-pair p { margin-top: 14px; color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
+.cx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(64px, 8vw, 120px); }
+.cx-pair figure, .cx-phone-row figure { margin: 0; }
+.cx-pair figcaption { margin-top: 24px; }
+.cx-place { margin-top: clamp(64px, 8vw, 120px); } .cx-place .cx-lead { margin-bottom: 32px; }
+.cx-place-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.cx-place figure { margin: 0; } .cx-place .cx-shot { padding-bottom: 14px; background: #fff; } .cx-place img { display: block; width: 100%; height: auto; } .cx-place figcaption { margin-top: 14px; font-weight: 600; }
+/* phones */
+.cx-phones { background: var(--c); color: #fff; }
+.cx-phones .cx-lead p, .cx-phones figcaption { color: #c9d1ee; }
+.cx-phone-row { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: 32px; }
+.cx-phone { padding: 8px; border-radius: 40px; background: #000a33; border: 1px solid #33427f; }
+.cx-phone img { width: 100%; height: auto; border-radius: 32px; }
+.cx-phone-row figcaption { margin-top: 18px; text-align: center; }
+/* code */
+.charts-page pre { margin: 0; padding: clamp(18px, 2.4vw, 30px); overflow-x: auto; border-radius: 12px; background: var(--c); color: #eef1fc; font-size: 0.95rem; line-height: 1.65; }
+.charts-page pre i { font-style: normal; color: #a5b2dd; }
+.cx-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.cx-who { margin: 0; display: grid; gap: 32px; }
+.cx-who dt { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.cx-who dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+/* a million bars */
+.cx-million { position: relative; display: grid; place-items: center; height: clamp(300px, 44svh, 440px); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.cx-million .btn { position: relative; background: var(--c); border-color: var(--c); }
+.cx-million .btn[hidden] { display: none; }
+.cx-million .btn:hover { background: #fff; }
+.cx-result { margin-top: 18px; font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* add it */
+.cx-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.cx-tabs [role="tab"] { min-height: 44px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: inherit; font: 600 1rem var(--font); cursor: pointer; }
+.cx-tabs [role="tab"][aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.cx-tabs [role="tabpanel"]:not([hidden]) { display: grid; gap: 14px; justify-items: start; } .cx-tabs pre { width: 100%; box-sizing: border-box; }
+.cx-tabs .cx-copy { border-radius: 24px; }
+.cx-more { margin-top: 28px; font-weight: 700; } .cx-more a { text-underline-offset: 4px; }
+.cx-end { margin-top: 48px; }
+@media (max-width: 900px) {
+  .cx-intro, .cx-terms, .cx-split, .cx-row, .cx-row.flip, .cx-pair { grid-template-columns: minmax(0, 1fr); }
+  .cx-row.flip .cx-copytext { order: 0; }
+  .cx-place-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .cx-tools button { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  /* the controls and the phones swipe sideways */
+  .cx-tools { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .cx-set { flex-wrap: nowrap; } .cx-tools button { white-space: nowrap; }
+  .cx-phone-row { grid-template-columns: repeat(3, min(70vw, 300px)); justify-content: start; gap: 20px; overflow-x: auto; margin-inline: -16px; padding: 0 16px 12px; scroll-snap-type: x proximity; scroll-padding-inline: 16px; }
+  .cx-phone-row figure { scroll-snap-align: start; }
+}

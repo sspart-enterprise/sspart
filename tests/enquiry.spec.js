@@ -165,11 +165,13 @@ test('home page: the SSPART story changes the stage as each chapter is read, and
   await expect(page.locator('.svc-nodes li')).toHaveCount(6);
   await read('atlas', /sc-shot/);
   await expect(page.locator('.scene.on .device img')).toHaveAttribute('src', /atlas-dashboard/);
-  await read('synvord', /sc-board/);
   await read('dhequest', /sc-shot/);
   await expect(page.locator('.scene.on .device img')).toHaveAttribute('src', /dhequest/);
+  await read('charts', /sc-shot/);
+  await expect(page.locator('.scene.on .device img')).toHaveAttribute('src', /charts-terminal/);
+  await read('synvord', /sc-board/);
   await read('clients', /sc-clients/);
-  for (const href of ['atlas.html', 'synvord.html', 'dhequest.html']) await expect(page.locator(`.story .ch-link[href="${href}"]`)).toHaveCount(1);
+  for (const href of ['atlas.html', 'synvord.html', 'dhequest.html', 'charts.html']) await expect(page.locator(`.story .ch-link[href="${href}"]`)).toHaveCount(1);
 });
 
 test('home page: the story timeline has one stop per chapter, fills in order, and stands in for the header bar', async ({ page }) => {
@@ -183,7 +185,7 @@ test('home page: the story timeline has one stop per chapter, fills in order, an
       heroEnd: document.querySelector('.ch-hero').getBoundingClientRect().bottom - t, bar: +getComputedStyle(document.querySelector('.site-head .progress')).opacity };
   });
   let s = await state();
-  expect(s.stops).toBe(6);
+  expect(s.stops).toBe(7);
   // the line runs from the first stop to the last, never beside the headline
   expect(Math.abs(s.lineTop - s.first)).toBeLessThan(2);
   expect(Math.abs(s.lineEnd - s.last)).toBeLessThan(2);
@@ -191,7 +193,7 @@ test('home page: the story timeline has one stop per chapter, fills in order, an
   expect(s.read.some(Boolean), 'stops lit before reading').toBe(false);
   await expect.poll(async () => (await state()).bar, { message: 'header bar shown during the story' }).toBe(0);
   await page.locator('.chapter[data-scene="services"]').evaluate(c => { const r = c.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
-  await expect.poll(async () => (await state()).read).toEqual([true, true, false, false, false, false]);
+  await expect.poll(async () => (await state()).read).toEqual([true, true, false, false, false, false, false]);
   await page.locator('#clients').evaluate(c => scrollTo({ top: scrollY + c.getBoundingClientRect().top, behavior: 'instant' }));
   await expect.poll(async () => (await state()).bar, { message: 'header bar back after the story' }).toBe(1);
 });
@@ -350,8 +352,8 @@ test('every page with a nav shares one header', async ({ page }) => {
     return page.evaluate(() => ({ links: [...document.querySelectorAll('.nav a')].map(a => a.textContent), h1: getComputedStyle(document.querySelector('h1')).fontSize, bar: !!document.querySelector('.site-head .progress') }));
   };
   const home = await read('/');
-  expect(home.links).toEqual(['Atlas', 'Synvord', 'DheQuest', 'Services', 'Talk to us']);
-  for (const url of ['/services.html', '/atlas.html', '/synvord.html', '/dhequest.html']) expect(await read(url)).toEqual(home);
+  expect(home.links).toEqual(['Atlas', 'DheQuest', 'Charts', 'Synvord', 'Services', 'Talk to us']);
+  for (const url of ['/services.html', '/atlas.html', '/synvord.html', '/dhequest.html', '/charts.html']) expect(await read(url)).toEqual(home);
 });
 
 // A small in-memory stand-in for the two tables, enough to walk the desk end to end
