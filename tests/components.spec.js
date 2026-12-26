@@ -117,9 +117,9 @@ test('back-to-top: hidden while reading down, offered when scrolling up, arrow c
   expect(off, 'arrow offset from centre').toBeLessThanOrEqual(0.5);
 });
 
-test('our story: founded, then DheQuest, Atlas, Synvord and SSPART Charts in order, with no Atlas prices on the home page', async ({ page }) => {
+test('our story: founded, then DheQuest, Atlas, SSPART Charts and Synvord in order, with no Atlas prices on the home page', async ({ page }) => {
   expect(await page.locator('#company .timeline time').allTextContents()).toEqual(['2019', '2022', '2025', '2026', '2026']);
-  expect(await page.locator('#company .timeline h3').allTextContents()).toEqual(['SSPART founded', 'DheQuest', 'Atlas', 'Synvord', 'SSPART Charts']);
+  expect(await page.locator('#company .timeline h3').allTextContents()).toEqual(['SSPART founded', 'DheQuest', 'Atlas', 'SSPART Charts', 'Synvord']);
   await expect(page.locator('main')).not.toContainText('Experts Jar');
   await expect(page.locator('main')).not.toContainText('$19');
 });

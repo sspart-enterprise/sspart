@@ -165,11 +165,11 @@ test('home page: the SSPART story changes the stage as each chapter is read, and
   await expect(page.locator('.svc-nodes li')).toHaveCount(6);
   await read('atlas', /sc-shot/);
   await expect(page.locator('.scene.on .device img')).toHaveAttribute('src', /atlas-dashboard/);
-  await read('synvord', /sc-board/);
   await read('dhequest', /sc-shot/);
   await expect(page.locator('.scene.on .device img')).toHaveAttribute('src', /dhequest/);
   await read('charts', /sc-shot/);
   await expect(page.locator('.scene.on .device img')).toHaveAttribute('src', /charts-terminal/);
+  await read('synvord', /sc-board/);
   await read('clients', /sc-clients/);
   for (const href of ['atlas.html', 'synvord.html', 'dhequest.html', 'charts.html']) await expect(page.locator(`.story .ch-link[href="${href}"]`)).toHaveCount(1);
 });
@@ -352,7 +352,7 @@ test('every page with a nav shares one header', async ({ page }) => {
     return page.evaluate(() => ({ links: [...document.querySelectorAll('.nav a')].map(a => a.textContent), h1: getComputedStyle(document.querySelector('h1')).fontSize, bar: !!document.querySelector('.site-head .progress') }));
   };
   const home = await read('/');
-  expect(home.links).toEqual(['Atlas', 'Synvord', 'DheQuest', 'Charts', 'Services', 'Talk to us']);
+  expect(home.links).toEqual(['Atlas', 'DheQuest', 'Charts', 'Synvord', 'Services', 'Talk to us']);
   for (const url of ['/services.html', '/atlas.html', '/synvord.html', '/dhequest.html', '/charts.html']) expect(await read(url)).toEqual(home);
 });
 
