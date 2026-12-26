@@ -37,7 +37,8 @@ npx esbuild entry.js --bundle --format=esm --minify --target=es2022 --external:'
 ```
 
 Put the version and licence line back at the top. Then check the numbers on the page (indicators, tools, sizes) against the
-new release. The screenshots show the library's own demo with made-up companies and prices: never real ones.
+new release. The screenshots show the library's own demo with made-up companies and prices: never real ones. Take them in UTC with prices and
+volumes under 100,000: the library writes larger numbers in Indian format (1,32,918, 1.41L).
 
 ## Enquiry desk setup
 

@@ -177,15 +177,15 @@
       </div>
       <div class="fit-grid">
         <div class="fit-options" role="tablist" aria-label="What do you run?">
-          <button role="tab" class="on" data-fit="0"><i class="fa-solid fa-bullhorn"></i>I run campaigns and customer messages</button>
-          <button role="tab" data-fit="1"><i class="fa-solid fa-hospital"></i>I run a hospital or clinic</button>
-          <button role="tab" data-fit="2"><i class="fa-solid fa-school"></i>I run a school or college</button>
-          <button role="tab" data-fit="3"><i class="fa-solid fa-cart-shopping"></i>I sell in stores or online</button>
-          <button role="tab" data-fit="4"><i class="fa-solid fa-hotel"></i>I run a hotel or property</button>
-          <button role="tab" data-fit="5"><i class="fa-solid fa-utensils"></i>I run a restaurant</button>
-          <button role="tab" data-fit="6"><i class="fa-solid fa-chart-line"></i>I trade the markets</button>
-          <button role="tab" data-fit="7"><i class="fa-solid fa-chart-column"></i>I need charts in my product</button>
-          <button role="tab" data-fit="8"><i class="fa-solid fa-code"></i>I lead an engineering team</button>
+          <button role="tab" class="on" data-fit="0"><i class="fa-solid fa-code"></i>I lead an engineering team</button>
+          <button role="tab" data-fit="1"><i class="fa-solid fa-chart-line"></i>I trade the markets</button>
+          <button role="tab" data-fit="2"><i class="fa-solid fa-chart-column"></i>I need charts in my product</button>
+          <button role="tab" data-fit="3"><i class="fa-solid fa-bullhorn"></i>I run campaigns and customer messages</button>
+          <button role="tab" data-fit="4"><i class="fa-solid fa-hospital"></i>I run a hospital or clinic</button>
+          <button role="tab" data-fit="5"><i class="fa-solid fa-school"></i>I run a school or college</button>
+          <button role="tab" data-fit="6"><i class="fa-solid fa-cart-shopping"></i>I sell in stores or online</button>
+          <button role="tab" data-fit="7"><i class="fa-solid fa-hotel"></i>I run a hotel or property</button>
+          <button role="tab" data-fit="8"><i class="fa-solid fa-utensils"></i>I run a restaurant</button>
           <button role="tab" data-fit="9"><i class="fa-solid fa-layer-group"></i>I need software built from scratch</button>
         </div>
         <div class="fit-answer" aria-live="polite"></div>
@@ -434,18 +434,18 @@
   const sv = (line, href) => ({ name: 'Synvord', who: 'owner', c: 'var(--synvord)', line: line + ' Coming soon.', href, soon: true,
     points: ['One platform for every business you run', 'One customer record shared across it all', 'Your data kept in the region you choose'] });
   const fits = [
+    { name: 'Atlas', who: 'engineer', c: 'var(--atlas)', line: 'Give it a requirement and get it delivered, using the AI subscription you already pay for.',
+      points: ['Run agents in parallel across repositories', 'Review every change as a diff before it lands', 'Keep your code on your own systems'], href: 'atlas.html' },
+    { name: 'DheQuest', who: 'trader', c: 'var(--dhequest)', line: 'Take a strategy from idea to back-test to live automation, with rules you approve.',
+      points: ['Test every rule on years of history first', 'Let brokers execute by the rules, not by mood', 'Get levels and setups surfaced continuously'], href: 'dhequest.html' },
+    { name: 'SSPART Charts', who: 'design', c: '#021255', line: 'Add a full trading chart to your own web or mobile app, free for commercial use.',
+      points: ['350 indicators and patterns, 86 drawing tools', 'Ready-made parts for React and React Native', 'Works with the market data you already have'], href: 'charts.html', cta: 'Try the live chart' },
     sv('Plan, send and measure your campaigns from one place.', 'synvord.html#mod-reach'),
     sv('Run your hospital or clinic day to day, from admission to discharge.', 'synvord.html#m-hospitals'),
     sv('Run your school or college, from admissions to fees.', 'synvord.html#m-schools'),
     sv('Sell at the counter and online, from one system.', 'synvord.html#m-shops'),
     sv('Control and view every stay in one place, from hotels to hostels and PGs.', 'synvord.html#m-hotels'),
     sv('Run your restaurants, from the table to the kitchen.', 'synvord.html#m-restaurants'),
-    { name: 'DheQuest', who: 'trader', c: 'var(--dhequest)', line: 'Take a strategy from idea to back-test to live automation, with rules you approve.',
-      points: ['Test every rule on years of history first', 'Let brokers execute by the rules, not by mood', 'Get levels and setups surfaced continuously'], href: 'dhequest.html' },
-    { name: 'SSPART Charts', who: 'design', c: '#021255', line: 'Add a full trading chart to your own web or mobile app, free for commercial use.',
-      points: ['350 indicators and patterns, 86 drawing tools', 'Ready-made parts for React and React Native', 'Works with the market data you already have'], href: 'charts.html', cta: 'Try the live chart' },
-    { name: 'Atlas', who: 'engineer', c: 'var(--atlas)', line: 'Give it a requirement and get it delivered, using the AI subscription you already pay for.',
-      points: ['Run agents in parallel across repositories', 'Review every change as a diff before it lands', 'Keep your code on your own systems'], href: 'atlas.html' },
     { name: 'Custom engineering', who: 'builder', c: 'var(--text)', line: 'One accountable team designs, builds and runs your software, from first spec to production.',
       points: ['A clickable prototype before the build starts', 'Working software at every release', 'Code, data and IP that belong to you'], href: 'services.html' },
   ];

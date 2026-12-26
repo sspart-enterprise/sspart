@@ -60,10 +60,17 @@ test('dhequest page gallery: every tab shows its real screenshot and address', a
 
 test('fit picker: every option recommends a product with a matching enquiry link', async ({ page }) => {
   const opts = page.locator('.fit-options button');
+  // each choice and its answer, products people can use today first
+  const expected = [['engineering team', 'Atlas'], ['trade the markets', 'DheQuest'], ['charts in my product', 'SSPART Charts'], ['campaigns', 'Synvord'], ['hospital', 'Synvord'],
+    ['school', 'Synvord'], ['stores', 'Synvord'], ['hotel', 'Synvord'], ['restaurant', 'Synvord'], ['from scratch', 'Custom engineering']];
+  await expect(opts).toHaveCount(expected.length);
+  await expect(page.locator('.fit-answer h3')).toHaveText('Atlas');
   for (let i = 0; i < await opts.count(); i++) {
     await opts.nth(i).scrollIntoViewIfNeeded();
     await opts.nth(i).click();
     const name = await page.locator('.fit-answer h3').textContent();
+    await expect(opts.nth(i)).toContainText(expected[i][0]);
+    expect(name).toBe(expected[i][1]);
     if (name === 'SSPART Charts') { // free: its button opens the page, and the second one the form
       await expect(page.locator('.fit-answer .btn-solid')).toHaveAttribute('href', 'charts.html');
       await expect(page.locator('.fit-answer .btn:not(.btn-solid)')).toHaveAttribute('href', 'contact.html?product=SSPART%20Charts');
