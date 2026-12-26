@@ -84,12 +84,12 @@
 
   <section class="cx-free" id="free">
     <div class="wrap">
-      <h2>Free means free for your company, too</h2>
+      <h2>Free for commercial use, with attribution</h2>
       <div class="cx-terms">
-        <p class="cx-big">Use it in a product you sell. There's no price, no paid tier, no API key and no limit on users.</p>
+        <p class="cx-big">Use SSPART Charts in any product, including ones you sell. There are no licence fees, paid tiers, API keys or user limits.</p>
         <div class="cx-cond">
-          <span class="cx-badge"><img src="resources/brand/favicon.svg" alt="The SSPART shark mark" width="24" height="23"></span>
-          <p><b>One condition: the shark stays.</b> Each screen with a chart shows this small mark, at this size, linked to our site. The ready-made components add it for you.</p>
+          <span class="cx-badge"><img src="resources/brand/favicon.svg" alt="SSPART logo" width="24" height="23"></span>
+          <p><b>Credit SSPART on your charts</b> Keep the SSPART logo visible on each screen that shows a chart, linked to our website. The ready-made components include it by default.</p>
         </div>
       </div>
     </div>
@@ -185,7 +185,7 @@ chart.use(drawings());
 
 chart.setData(bars);     <i>// [{ t, o, h, l, c, v }], t in unix seconds</i>
 chart.update(liveBar);   <i>// the same t changes the last bar, a newer t adds one</i>
-chart.plugin('studies').add('rsi', { length: 14 });</code></pre><p class="cx-fine">Using the engine on its own? Add the shark mark next to the chart yourself.</p></div>
+chart.plugin('studies').add('rsi', { length: 14 });</code></pre><p class="cx-fine">If you use the engine on its own, add the linked SSPART logo on or next to the chart.</p></div>
         <div role="tabpanel" id="p-native" aria-labelledby="t-native" hidden><button type="button" class="cx-copy" data-copy="npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store"><code>npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store</code><span>Copy</span></button><pre tabindex="0"><code>import { SspartTradingChart } from '@sspart/charts/native';
 import { feed } from './feed';
 
@@ -201,8 +201,8 @@ export function Chart() {
     <div class="wrap">
       <div class="section-head"><h2>Questions</h2></div>
       <div class="faq">
-        <details><summary>Can we use it in a product we charge for?</summary><p>Yes. The licence allows commercial use at no cost. Keep the licence file with your copy and the SSPART mark visible and linked.</p></details>
-        <details><summary>Can we remove the shark?</summary><p>No. It's the one thing we ask in return. One mark is enough for a group of charts shown together, and tiny charts in a list don't need one.</p></details>
+        <details><summary>Can we use it in a product we charge for?</summary><p>Yes. The licence allows commercial use at no cost, with attribution. Include the licence file with your copy, and keep the SSPART logo visible and linked.</p></details>
+        <details><summary>Can we remove the SSPART logo?</summary><p>No. Attribution is a condition of the free licence. One logo covers a group of charts shown together, and small charts in a list don't need one.</p></details>
         <details><summary>Do you provide market data?</summary><p>No. You connect your own source and follow its terms. The charts on this page use made-up prices.</p></details>
         <details><summary>Which frameworks does it work with?</summary><p>React and React Native have ready-made components. The engine is plain JavaScript, so it also works in Vue, Svelte, Angular or a page with no framework.</p></details>
         <details><summary>Is this connected to TradingView?</summary><p>No. SSPART Charts is our own engine, built without another chart library, and we're not affiliated with TradingView. It's a library for your product, not a trading site or a data service.</p></details>
