@@ -1687,9 +1687,9 @@ main > .sv-film:first-child { margin-top: calc(-1 * var(--head-h, 72px) - 1px); 
 .cx-line-k { margin-right: 14px; font-weight: 700; }
 .cx-line code { color: var(--c); overflow-wrap: anywhere; }
 .cx-note { color: var(--muted); font-size: 0.9rem; }
-.cx-demo.is-dark { background: #0a1230; color: #e8ebf7; border-color: #26315e; }
-.is-dark .cx-chart { border-color: #26315e; } .is-dark .cx-note { color: #a9b1cf; } .is-dark .cx-line code { color: #b9c8ff; }
-.is-dark .cx-tools button[aria-pressed="true"] { background: #e8ebf7; color: #0a1230; }
+.cx-demo.is-dark { background: #141414; color: #ececec; border-color: #333333; }
+.is-dark .cx-chart { border-color: #333333; } .is-dark .cx-note { color: #a8a8a8; } .is-dark .cx-line code { color: #ececec; }
+.is-dark .cx-tools button[aria-pressed="true"] { background: #ececec; color: #141414; }
 .no-chart .cx-tools, .no-chart .cx-hint, .no-chart .cx-line p:first-child, html:not(.js) :is(.cx-bar, .cx-hint, .cx-million) { display: none; }
 @media (hover: none) { .cx-hint { display: none; } }
 /* what free means */

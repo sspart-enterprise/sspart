@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FONT = '"Overpass", system-ui, sans-serif';
 const LIGHT = { bg: '#ffffff', text: '#383d5e', textMuted: '#7a819f', grid: '#edf0f7', border: '#dfe3ee', crosshair: '#7a819f', labelBg: '#021255', labelText: '#ffffff', line: '#021255', areaTop: 'rgba(2, 18, 85, 0.24)', areaBottom: 'rgba(2, 18, 85, 0.02)', brand: '#021255', focus: '#021255', font: FONT };
-const DARK = { ...LIGHT, bg: '#0a1230', text: '#c6cce3', textMuted: '#8d96b8', grid: '#18224a', border: '#26315e', crosshair: '#8d96b8', labelBg: '#e8ebf7', labelText: '#0a1230', line: '#9db2ff', areaTop: 'rgba(157, 178, 255, 0.3)', areaBottom: 'rgba(157, 178, 255, 0.02)', brand: '#9db2ff', focus: '#9db2ff' };
+const DARK = { ...LIGHT, bg: '#141414', text: '#d0d0d0', textMuted: '#969696', grid: '#232323', border: '#333333', crosshair: '#969696', labelBg: '#ececec', labelText: '#141414', line: '#ececec', areaTop: 'rgba(236, 236, 236, 0.22)', areaBottom: 'rgba(236, 236, 236, 0.02)', brand: '#ececec', focus: '#ececec' };
 const STEP = 300;
 
 // The same walk on every visit: runs, pauses and pullbacks of random length, with quiet and busy spells
