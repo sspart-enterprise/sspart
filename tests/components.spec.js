@@ -269,7 +269,7 @@ test.describe('charts page', () => {
   });
 
   test('if the chart cannot load, its picture stays and the controls go', async ({ page }) => {
-    await page.route('**/vendor/sspart-charts.js', r => r.abort());
+    await page.route('**/vendor/sspart-charts.js*', r => r.abort());
     await page.goto('/charts.html');
     await expect(page.locator('.cx-demo')).toHaveClass(/no-chart/, { timeout: 15000 });
     await expect(page.locator('.cx-still')).toBeVisible();

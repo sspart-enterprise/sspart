@@ -162,7 +162,7 @@ export const feed: Datafeed = {
       <div class="cx-lead"><h2>Try it with a million bars</h2><p>Load them here, on the device you're holding, then drag the chart.</p></div>
       <div class="cx-million" data-state="waiting"><div class="cx-host"></div><button type="button" class="btn btn-solid" id="cx-load">Load 1,000,000 bars</button><a class="cx-mark" href="https://sspart-enterprise.com" aria-label="SSPART Charts, by SSPART Enterprise"><img src="resources/brand/favicon.svg" alt="" width="24" height="23"></a></div>
       <p class="cx-result" id="cx-result" role="status">Sample data, made in your browser. No market data is downloaded.</p>
-      <p class="cx-fine">Our own test, in Chrome with 1,000,000 bars and nine indicators: 0.22 s to load, 1.5 ms for a typical frame while dragging, 0.4 ms for a live price. The chart engine alone is a 25 kB download. With every React component it is 134 kB, before React and MUI.</p>
+      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, 0.3 ms of work per frame while dragging, and 0.5 ms for a live price. The chart engine alone is a 25 kB download. With every React component it is about 160 kB, before React and MUI.</p>
     </div>
   </section>
 
@@ -171,7 +171,7 @@ export const feed: Datafeed = {
       <div class="cx-lead"><h2>Add it to your product</h2><p>Use the ready-made terminal in React or React Native, or the engine on its own with any framework.</p></div>
       <div class="cx-tabs">
         <div role="tablist" aria-label="Platform"><button type="button" role="tab" id="t-react" aria-controls="p-react" aria-selected="true">React</button><button type="button" role="tab" id="t-js" aria-controls="p-js" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="t-native" aria-controls="p-native" aria-selected="false" tabindex="-1">React Native</button></div>
-        <div role="tabpanel" id="p-react" aria-labelledby="t-react"><button type="button" class="cx-copy" data-copy="npm install @sspart/charts @sspart/ui @sspart/core @mui/material @emotion/react @emotion/styled"><code>npm install @sspart/charts @sspart/ui @sspart/core @mui/material @emotion/react @emotion/styled</code><span>Copy</span></button><pre tabindex="0"><code>import { SspartTradingChart } from '@sspart/charts/react';
+        <div role="tabpanel" id="p-react" aria-labelledby="t-react"><button type="button" class="cx-copy" data-copy="npm install @sspart/charts @sspart/ui @sspart/core @mui/material @emotion/react @emotion/styled react-window"><code>npm install @sspart/charts @sspart/ui @sspart/core @mui/material @emotion/react @emotion/styled react-window</code><span>Copy</span></button><pre tabindex="0"><code>import { SspartTradingChart } from '@sspart/charts/react';
 import { feed } from './feed';
 
 export function Chart() {
@@ -280,7 +280,7 @@ export function Chart() {
   n.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
 </script>
 <script src="js/page.js?v=2026-11-11c"></script>
-<script type="module" src="js/charts-demo.js?v=2026-12-26c"></script>
+<script type="module" src="js/charts-demo.js?v=2026-12-26d"></script>
 <script src="js/consent.js?v=2026-11-11a" defer></script>
 </body>
 </html>
