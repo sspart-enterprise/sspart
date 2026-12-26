@@ -24,10 +24,13 @@ function makeBars(n, seed) {
   return bars;
 }
 
-// The engine takes the wheel and every touch. On a page people scroll past, the wheel scrolls the page unless Ctrl or
-// ⌘ is held, and a finger moving up or down scrolls it too; moving sideways drags the chart.
-function sharePage(box, chart) {
-  box.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });
+// The engine takes the wheel and every touch. On a page people scroll past, the wheel stays with the page until the chart
+// is clicked (or Ctrl or ⌘ is held), and goes back to it when the pointer leaves. A finger moving up or down scrolls the
+// page; moving sideways drags the chart.
+function sharePage(box, chart, inUse = false) {
+  box.addEventListener('pointerdown', () => { inUse = true; }, true);
+  box.addEventListener('pointerleave', () => { inUse = false; });
+  box.addEventListener('wheel', e => { if (!inUse && !e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });
   chart.el.style.touchAction = 'pan-y';
 }
 const options = label => ({ type: 'candle', theme: LIGHT, label, locale: 'en-US', timeZone: 'UTC', rightMargin: 6 });
@@ -109,9 +112,9 @@ $('#cx-load').onclick = async e => {
     chart.setData(bars);
     await new Promise(r => requestAnimationFrame(() => setTimeout(r))); // the time includes the first drawing
     const ms = Math.max(1, Math.round(performance.now() - t0));
-    sharePage(box, chart);
+    sharePage(box, chart, true); // they pressed the button inside it
     box.dataset.state = 'live'; button.hidden = true;
-    result.textContent = `This device loaded and drew 1,000,000 bars in ${ms.toLocaleString('en-US')} ms. Drag the chart to move through them.`;
+    result.textContent = `This device loaded and drew 1,000,000 bars in ${ms.toLocaleString('en-US')} ms. Drag to move, ${matchMedia('(hover: none)').matches ? 'pinch' : 'scroll'} to zoom.`;
   } catch {
     button.disabled = false; button.textContent = 'Try again';
     result.textContent = "The chart couldn't load. Check your connection and try again.";

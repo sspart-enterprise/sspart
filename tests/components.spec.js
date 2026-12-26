@@ -240,6 +240,27 @@ test.describe('charts page', () => {
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
   });
 
+  test('a chart in use takes the wheel to zoom, and gives it back when the pointer leaves', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'touch screens have no wheel');
+    await openCharts(page);
+    await page.locator('#cx-load').click();
+    await expect(page.locator('.cx-million')).toHaveAttribute('data-state', 'live', { timeout: 30000 });
+    const picture = sel => page.locator(`${sel} canvas`).first().evaluate(c => c.toDataURL());
+    for (const sel of ['.cx-million', '.cx-chart']) {
+      await page.locator(sel).evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const b = await page.locator(sel).boundingBox(), y = await page.evaluate(() => scrollY);
+      await page.mouse.click(b.x + b.width / 2, b.y + b.height / 3);
+      const before = await picture(sel);
+      await page.mouse.wheel(0, 200);
+      await expect.poll(() => picture(sel), { message: `${sel} zooms` }).not.toBe(before);
+      expect(await page.evaluate(() => scrollY), 'the page stays put').toBe(y);
+      await page.mouse.move(b.x + b.width / 2, b.y - 20); // out, and back in without a click
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 3);
+      await page.mouse.wheel(0, -150);
+      await expect.poll(() => page.evaluate(() => scrollY), { message: 'the page scrolls again' }).toBeLessThan(y);
+    }
+  });
+
   test('if the chart cannot load, its picture stays and the controls go', async ({ page }) => {
     await page.route('**/vendor/sspart-charts.js', r => r.abort());
     await page.goto('/charts.html');
