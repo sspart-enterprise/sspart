@@ -35,7 +35,7 @@ function sharePage(box, chart, inUse = false) {
 }
 const options = label => ({ type: 'candle', theme: LIGHT, label, locale: 'en-US', timeZone: 'UTC', rightMargin: 6 });
 let engine;
-const load = () => (engine ??= import('./vendor/sspart-charts.js?v=0.22.0'));
+const load = () => (engine ??= import('./vendor/sspart-charts.js?v=0.22.0-npm'));
 
 async function liveChart() {
   const box = $('.cx-chart'), code = $('#cx-code'), { createChart, studies, drawings } = await load();

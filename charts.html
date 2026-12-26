@@ -121,7 +121,7 @@
       <div class="cx-lead"><h2>Made for phones, not squeezed onto them</h2><p>The React Native version runs the same engine on iOS and Android, with touch controls of its own.</p></div>
       <div class="cx-phone-row">
         <figure><div class="cx-phone"><img src="resources/screens/charts-phone-chart-780.webp?v=2" srcset="resources/screens/charts-phone-chart-390.webp?v=2 390w, resources/screens/charts-phone-chart-780.webp?v=2 780w" sizes="(max-width: 620px) 70vw, 300px" alt="A phone chart with a moving average and MACD" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>Hold for the crosshair, pinch to zoom</figcaption></figure>
-        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-ticket-780.webp?v=2" srcset="resources/screens/charts-phone-ticket-390.webp?v=2 390w, resources/screens/charts-phone-ticket-780.webp?v=2 780w" sizes="(max-width: 620px) 70vw, 300px" alt="The order ticket as a sheet on a phone" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>Orders in a sheet within reach</figcaption></figure>
+        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-ticket-780.webp?v=3" srcset="resources/screens/charts-phone-ticket-390.webp?v=3 390w, resources/screens/charts-phone-ticket-780.webp?v=3 780w" sizes="(max-width: 620px) 70vw, 300px" alt="The order ticket as a sheet on a phone" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>Orders in a sheet within reach</figcaption></figure>
         <figure><div class="cx-phone"><img src="resources/screens/charts-phone-watch-780.webp?v=2" srcset="resources/screens/charts-phone-watch-390.webp?v=2 390w, resources/screens/charts-phone-watch-780.webp?v=2 780w" sizes="(max-width: 620px) 70vw, 300px" alt="A watchlist with small line charts on a phone" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>A watchlist that opens each chart</figcaption></figure>
       </div>
     </div>
@@ -158,7 +158,7 @@ export const feed: Datafeed = {
       <div class="cx-lead"><h2>Try it with a million bars</h2><p>Load them here, on the device you're holding, then drag the chart.</p></div>
       <div class="cx-million" data-state="waiting"><div class="cx-host"></div><button type="button" class="btn btn-solid" id="cx-load">Load 1,000,000 bars</button><a class="cx-mark" href="https://sspart-enterprise.com" aria-label="SSPART Charts, by SSPART Enterprise"><img src="resources/brand/favicon.svg" alt="" width="24" height="23"></a></div>
       <p class="cx-result" id="cx-result" role="status">Sample data, made in your browser. No market data is downloaded.</p>
-      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, and under half a millisecond of work for each frame while dragging or each live price. The chart engine alone is a 25 kB download. With every React component it is about 160 kB, before React and MUI.</p>
+      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, and under 3 ms of work for each frame while dragging or each live price. A smooth screen allows about 16 ms. The chart engine alone is a 25 kB download. With every React component it is about 160 kB, before React and MUI.</p>
     </div>
   </section>
 
@@ -307,7 +307,7 @@ export function Chart() {
   n.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
 </script>
 <script src="js/page.js?v=2026-11-11c"></script>
-<script type="module" src="js/charts-demo.js?v=2026-12-26e"></script>
+<script type="module" src="js/charts-demo.js?v=2026-12-26f"></script>
 <script src="js/consent.js?v=2026-11-11a" defer></script>
 </body>
 </html>
