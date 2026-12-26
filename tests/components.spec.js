@@ -205,7 +205,7 @@ test.describe('charts page', () => {
   test('every control changes the live chart and shows the code that did it', async ({ page }) => {
     await openCharts(page);
     const code = page.locator('#cx-code');
-    for (const [sel, text] of [['[data-type=heikin]', "type: 'heikin'"], ['[data-type=area]', "type: 'area'"], ['[data-study=macd]', ".add('macd', { fast: 12, slow: 26, signal: 9 })"], ['[data-study=rsi]', '.remove(id)'], ['[data-dark]', 'setTheme(dark)']]) {
+    for (const [sel, text] of [['[data-type=heikin]', "type: 'heikin'"], ['[data-type=area]', "type: 'area'"], ['[data-study=macd]', ".add('macd', { fast: 12, slow: 26, signal: 9 })"], ['[data-study=rsi]', '.remove(id)'], ['[data-locale=de-DE]', "locale: 'de-DE', timeZone: 'Europe/Berlin'"], ['[data-dark]', 'setTheme(dark)']]) {
       const before = await picture(page);
       await page.locator(sel).click();
       await expect(code).toContainText(text);

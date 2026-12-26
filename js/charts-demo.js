@@ -35,11 +35,11 @@ function sharePage(box, chart, inUse = false) {
 }
 const options = label => ({ type: 'candle', theme: LIGHT, label, locale: 'en-US', timeZone: 'UTC', rightMargin: 6 });
 let engine;
-const load = () => (engine ??= import('./vendor/sspart-charts.js?v=0.21.0'));
+const load = () => (engine ??= import('./vendor/sspart-charts.js?v=0.22.0'));
 
 async function liveChart() {
   const box = $('.cx-chart'), code = $('#cx-code'), { createChart, studies, drawings } = await load();
-  const chart = createChart(box.querySelector('.cx-host'), { ...options('Sample share, 5 minute candles'), countdown: false });
+  const chart = createChart(box.querySelector('.cx-host'), { ...options('Sample share, 5 minute candles'), timeZone: 'America/New_York', countdown: false });
   chart.use(studies()); chart.use(drawings());
   const ind = chart.plugin('studies'), draw = chart.plugin('drawings');
   const bars = makeBars(600, 101);
@@ -54,6 +54,13 @@ async function liveChart() {
     types.forEach(x => press(x, x === b));
     chart.setOptions({ type: b.dataset.type });
     say(`chart.setOptions({ type: '${b.dataset.type}' })`);
+  });
+  const places = $$('[data-locale]');
+  places.forEach(b => b.onclick = () => {
+    const { locale, zone } = b.dataset;
+    places.forEach(x => press(x, x === b));
+    chart.setOptions({ locale, timeZone: zone });
+    say(`chart.setOptions({ locale: '${locale}', timeZone: '${zone}' })`);
   });
   const PARAMS = { bb: { length: 20, mult: 2 }, rsi: { length: 14 }, macd: { fast: 12, slow: 26, signal: 9 } };
   const show = p => JSON.stringify(p).replace(/"/g, '').replace(/:/g, ': ').replace(/,/g, ', ').replace('{', '{ ').replace('}', ' }');

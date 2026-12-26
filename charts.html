@@ -30,7 +30,7 @@
   <link rel="preload" href="resources/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-26b">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-26c">
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && CSS.supports('height', '1svh') && [].findLast) document.documentElement.classList.add('pin')</script>
 </head>
 <body class="product-page charts-page" style="--c:#021255;--c-deep:#021255">
@@ -67,6 +67,7 @@
           <span class="cx-set" role="group" aria-label="Chart type"><button type="button" data-type="candle" aria-pressed="true">Candles</button><button type="button" data-type="heikin" aria-pressed="false">Heikin-Ashi</button><button type="button" data-type="area" aria-pressed="false">Area</button></span>
           <span class="cx-set" role="group" aria-label="Indicators"><button type="button" data-study="bb" aria-pressed="true">Bollinger Bands</button><button type="button" data-study="rsi" aria-pressed="true">RSI</button><button type="button" data-study="macd" aria-pressed="false">MACD</button></span>
           <span class="cx-set" role="group" aria-label="Drawing tools"><button type="button" data-draw="trend" aria-pressed="false">Draw a trend line</button><button type="button" data-draw="fib" aria-pressed="false">Draw a Fibonacci</button></span>
+          <span class="cx-set" role="group" aria-label="Number format and time zone"><button type="button" data-locale="en-US" data-zone="America/New_York" aria-pressed="true">New York</button><button type="button" data-locale="de-DE" data-zone="Europe/Berlin" aria-pressed="false">Berlin</button><button type="button" data-locale="en-IN" data-zone="Asia/Kolkata" aria-pressed="false">Mumbai</button></span>
           <span class="cx-set"><button type="button" data-dark aria-pressed="false">Dark</button></span>
         </div>
       </div>
@@ -116,6 +117,14 @@
         <figure><div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-sixteen-1440.webp" srcset="resources/screens/charts-sixteen-720.webp 720w, resources/screens/charts-sixteen-960.webp 960w, resources/screens/charts-sixteen-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 45vw" alt="Sixteen charts in one layout" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Up to 16 charts together</h3><p>Link their symbol, interval, crosshair and scroll, and save the layout by name.</p></figcaption></figure>
         <figure><div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-footprint-1440.webp" srcset="resources/screens/charts-footprint-720.webp 720w, resources/screens/charts-footprint-960.webp 960w, resources/screens/charts-footprint-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 45vw" alt="Footprint candles beside an order book" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Footprint and order book</h3><p>If your data has bid and ask volume, your users can see who traded at each price.</p></figcaption></figure>
       </div>
+      <div class="cx-place">
+        <div class="cx-lead"><h3>Numbers and times your users expect</h3><p>Set the country's number format and time zone once, and every price, volume and date follows. The order ticket can use your own names for day and overnight trades. Words on screen are in English.</p></div>
+        <div class="cx-place-row">
+        <figure><div class="window real cx-shot"><img src="resources/screens/charts-place-us.webp" alt="Symbol details with the price written 132,394.40" loading="lazy" decoding="async" width="885" height="738"></div><figcaption>United States</figcaption></figure>
+        <figure><div class="window real cx-shot"><img src="resources/screens/charts-place-de.webp" alt="The same details with the price written 132.394,40" loading="lazy" decoding="async" width="885" height="738"></div><figcaption>Germany</figcaption></figure>
+        <figure><div class="window real cx-shot"><img src="resources/screens/charts-place-in.webp" alt="The same details with the price written 1,32,394.40" loading="lazy" decoding="async" width="885" height="738"></div><figcaption>India</figcaption></figure>
+        </div>
+      </div>
       <p class="cx-fine">Screens show sample data. The companies and prices are made up.</p>
     </div>
   </section>
@@ -162,7 +171,7 @@ export const feed: Datafeed = {
       <div class="cx-lead"><h2>Try it with a million bars</h2><p>Load them here, on the device you're holding, then drag the chart.</p></div>
       <div class="cx-million" data-state="waiting"><div class="cx-host"></div><button type="button" class="btn btn-solid" id="cx-load">Load 1,000,000 bars</button><a class="cx-mark" href="https://sspart-enterprise.com" aria-label="SSPART Charts, by SSPART Enterprise"><img src="resources/brand/favicon.svg" alt="" width="24" height="23"></a></div>
       <p class="cx-result" id="cx-result" role="status">Sample data, made in your browser. No market data is downloaded.</p>
-      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, 0.3 ms of work per frame while dragging, and 0.5 ms for a live price. The chart engine alone is a 25 kB download. With every React component it is about 160 kB, before React and MUI.</p>
+      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, and under half a millisecond of work for each frame while dragging or each live price. The chart engine alone is a 25 kB download. With every React component it is about 160 kB, before React and MUI.</p>
     </div>
   </section>
 
@@ -175,23 +184,44 @@ export const feed: Datafeed = {
 import { feed } from './feed';
 
 export function Chart() {
-  return &lt;SspartTradingChart datafeed={feed} symbol="ACME" interval="5m" height={560} /&gt;;
-}</code></pre></div>
+  return (
+    &lt;SspartTradingChart
+      datafeed={feed}
+      symbol="ACME"
+      interval="5m"
+      height={560}
+      locale="en-US"               <i>// how numbers and dates are written</i>
+      timeZone="America/New_York"
+    /&gt;
+  );
+}</code></pre><p class="cx-fine">If you leave out the locale and time zone, numbers and times are written for India.</p></div>
         <div role="tabpanel" id="p-js" aria-labelledby="t-js" hidden><button type="button" class="cx-copy" data-copy="npm install @sspart/charts"><code>npm install @sspart/charts</code><span>Copy</span></button><pre tabindex="0"><code>import { createChart, studies, drawings } from '@sspart/charts';
 
-const chart = createChart(document.getElementById('chart'), { type: 'candle' });
+const chart = createChart(document.getElementById('chart'), {
+  type: 'candle',
+  locale: 'en-US',
+  timeZone: 'America/New_York',
+});
 chart.use(studies());
 chart.use(drawings());
 
 chart.setData(bars);     <i>// [{ t, o, h, l, c, v }], t in unix seconds</i>
 chart.update(liveBar);   <i>// the same t changes the last bar, a newer t adds one</i>
-chart.plugin('studies').add('rsi', { length: 14 });</code></pre><p class="cx-fine">If you use the engine on its own, add the linked SSPART logo on or next to the chart.</p></div>
+chart.plugin('studies').add('rsi', { length: 14 });</code></pre><p class="cx-fine">If you leave out the locale and time zone, numbers and times are written for India. If you use the engine on its own, add the linked SSPART logo on or next to the chart.</p></div>
         <div role="tabpanel" id="p-native" aria-labelledby="t-native" hidden><button type="button" class="cx-copy" data-copy="npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store"><code>npx expo install @sspart/charts @sspart/native @shopify/react-native-skia react-native-svg react-native-safe-area-context expo-secure-store</code><span>Copy</span></button><pre tabindex="0"><code>import { SspartTradingChart } from '@sspart/charts/native';
 import { feed } from './feed';
 
 export function Chart() {
-  return &lt;SspartTradingChart datafeed={feed} symbol="ACME" interval="5m" /&gt;;
-}</code></pre></div>
+  return (
+    &lt;SspartTradingChart
+      datafeed={feed}
+      symbol="ACME"
+      interval="5m"
+      locale="en-US"               <i>// how numbers and dates are written</i>
+      timeZone="America/New_York"
+    /&gt;
+  );
+}</code></pre><p class="cx-fine">If you leave out the locale and time zone, numbers and times are written for India.</p></div>
       </div>
       <p class="cx-more"><a href="https://www.npmjs.com/package/@sspart/charts" target="_blank" rel="noopener">Read the full guide on npm</a></p>
     </div>
@@ -280,7 +310,7 @@ export function Chart() {
   n.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
 </script>
 <script src="js/page.js?v=2026-11-11c"></script>
-<script type="module" src="js/charts-demo.js?v=2026-12-26d"></script>
+<script type="module" src="js/charts-demo.js?v=2026-12-26e"></script>
 <script src="js/consent.js?v=2026-11-11a" defer></script>
 </body>
 </html>

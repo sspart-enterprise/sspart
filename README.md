@@ -37,8 +37,8 @@ npx esbuild entry.js --bundle --format=esm --minify --target=es2022 --external:'
 ```
 
 Put the version and licence line back at the top. Raise `?v=` on its import in `js/charts-demo.js`. Then check the numbers on the page (indicators, tools, sizes) against the
-new release. The screenshots show the library's own demo with made-up companies and prices: never real ones. Take them in UTC with prices and
-volumes under 100,000: the library writes larger numbers in Indian format (1,32,918, 1.41L).
+new release. The screenshots show the library's own demo with made-up companies and prices: never real ones. Pass
+`locale="en-US"` and `timeZone="UTC"`: without them the library writes numbers and times for India (1,32,918, 1.41L).
 
 ## Enquiry desk setup
 
