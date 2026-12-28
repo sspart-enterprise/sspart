@@ -10,8 +10,8 @@ const fill = async (page, { mobile = '+91 95150 93965' } = {}) => {
 };
 
 test('the product link fills in the dropdown', async ({ page }) => {
-  await page.goto('/contact.html?product=Atlas%20Enterprise');
-  await expect(page.locator('[name=product]')).toHaveValue('Atlas Enterprise');
+  await page.goto('/contact.html?product=SSPART%20Charts');
+  await expect(page.locator('[name=product]')).toHaveValue('SSPART Charts');
   await page.goto('/contact.html?product=Nonsense');
   await expect(page.locator('[name=product]')).toHaveValue('Other');
 });
@@ -89,9 +89,10 @@ test('the repeat limit gets its own message', async ({ page }) => {
   await expect(page.locator('#status')).toContainText('in the last hour');
 });
 
-test('atlas page: pricing shows and the promises stay true', async ({ page }) => {
+test('atlas page: it says free and the promises stay true', async ({ page }) => {
   await page.goto('/atlas.html');
-  await expect(page.locator('.tier-main .price')).toContainText('$19');
+  await expect(page.locator('.tier-main .price')).toContainText('$0');
+  await expect(page.locator('main')).not.toContainText('$19');
   const text = await page.locator('body').innerText();
   for (const banned of [/auto.?merge/i, /tamper/i, /SOC 2/i, /SAML/i, /GitLab/i, /Bitbucket/i, /Slack/i, /unlimited/i, /enterprise.ready/i, /Copilot Studio/i, /Watson/i, /\bDevin\b/i, /Cursor/i]) {
     expect(text, String(banned)).not.toMatch(banned);

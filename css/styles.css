@@ -1180,6 +1180,7 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
 
 /* Tiers follow the three ROI columns, with the team plan in the brand's charcoal */
 .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.tiers.two { grid-template-columns: 3fr 2fr; }
 .tier { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: #fff; }
 .tier-main { background: var(--plan); border-color: var(--plan); color: #fff; box-shadow: var(--lift); }
 .tier h3 { font-size: 1.2rem; font-weight: 800; }
@@ -1202,7 +1203,7 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
   .flowline li:nth-child(3)::before { display: none; }
 }
 @media (max-width: 900px) {
-  .two-ways, .tiers, .flag-band, .fl-queue, .team-pick, .con-grid, .screens-two { grid-template-columns: 1fr; }
+  .two-ways, .tiers, .tiers.two, .flag-band, .fl-queue, .team-pick, .con-grid, .screens-two { grid-template-columns: 1fr; }
   .crew-list { columns: 2; }
   .con-sum { grid-template-columns: repeat(4, 1fr); border-left: 0; border-top: 1px solid var(--line); }
   .con-sum div:first-child dd { min-height: 0; }
