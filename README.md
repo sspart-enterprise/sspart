@@ -19,7 +19,7 @@ See `tests/README.md`; in short: `cd tests && npm install && npm run setup && np
 - `services.html` — every service line, how an engagement runs, engineering standards and the ROI calculator
 - `css/styles.css` — all styles; colours are the tokens at the top
 - `privacy.html`, `terms.html`, `cookies.html` — legal pages
-- `atlas.html` — the Atlas detail page behind "Know more": market comparison, pricing. `js/atlas.js` drives its interactive sections and `js/atlas-film.js` its opening film
+- `atlas.html` — the Atlas detail page behind "Know more": market comparison, free and open source. `js/atlas.js` drives its interactive sections and `js/atlas-film.js` its opening film
 - `charts.html` — SSPART Charts, the free chart library. `js/charts-demo.js` runs the live chart on it, `js/vendor/sspart-charts.js` is the engine
 - `contact.html` — enquiry form; visitors need no account
 - `admin.html`, `js/admin.js`, `css/desk.css` — private enquiry desk (sign-in, mobile search, status, comments)

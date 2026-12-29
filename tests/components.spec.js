@@ -88,7 +88,7 @@ test('demo buttons open the enquiry form, and no email links remain', async ({ p
   expect(hrefs.length).toBeGreaterThanOrEqual(4); // Atlas, DheQuest, Synvord, custom work
   for (const h of hrefs) expect(h).toMatch(/^contact\.html\?product=/);
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.locator('a[href*="github.com/sspartorg/atlas"]:not([href*="atlas-open"])')).toHaveCount(0);
+  await expect(page.locator('a[href*="github.com/sspartorg"]')).toHaveCount(0);
 });
 
 test('FAQ opens and closes', async ({ page }) => {
