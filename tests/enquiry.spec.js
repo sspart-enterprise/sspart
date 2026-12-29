@@ -91,10 +91,10 @@ test('the repeat limit gets its own message', async ({ page }) => {
 
 test('atlas page: it says free and the promises stay true', async ({ page }) => {
   await page.goto('/atlas.html');
-  await expect(page.locator('.tier-main .price')).toContainText('$0');
+  await expect(page.locator('.tier-main .price')).toContainText('Free');
   await expect(page.locator('main')).not.toContainText('$19');
   const text = await page.locator('body').innerText();
-  for (const banned of [/auto.?merge/i, /tamper/i, /SOC 2/i, /SAML/i, /GitLab/i, /Bitbucket/i, /Slack/i, /unlimited/i, /enterprise.ready/i, /Copilot Studio/i, /Watson/i, /\bDevin\b/i, /Cursor/i]) {
+  for (const banned of [/\$0/, /\bcredit\b/i, /attribution/i, /auto.?merge/i, /tamper/i, /SOC 2/i, /SAML/i, /GitLab/i, /Bitbucket/i, /Slack/i, /unlimited/i, /enterprise.ready/i, /Copilot Studio/i, /Watson/i, /\bDevin\b/i, /Cursor/i]) {
     expect(text, String(banned)).not.toMatch(banned);
   }
 });
@@ -307,9 +307,9 @@ test('section links land on their section, from a click and from another page', 
   await expect.poll(() => top('#approach'), { timeout: 12_000 }).toBeLessThan(260);
   expect(await top('#approach')).toBeGreaterThan(-20);
   await page.goto('/atlas.html');
-  await page.evaluate(() => document.querySelector('.rail a[href="#pricing"]').click());
-  await expect.poll(() => top('#pricing'), { timeout: 12_000 }).toBeLessThan(130);
-  expect(await top('#pricing')).toBeGreaterThan(-20);
+  await page.evaluate(() => document.querySelector('.rail a[href="#free"]').click());
+  await expect.poll(() => top('#free'), { timeout: 12_000 }).toBeLessThan(130);
+  expect(await top('#free')).toBeGreaterThan(-20);
 });
 
 test('home page: every section heading is the same size', async ({ page }) => {
