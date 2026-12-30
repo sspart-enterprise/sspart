@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSPART Charts playground | Try every feature | SSPART</title>
+  <meta name="description" content="A full trading chart on sample data. Switch indicators, drawings, orders, alerts, replay, custom scripts and more on or off, then copy the code.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="resources/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="resources/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#021255">
+  <link rel="canonical" href="https://sspart-enterprise.com/playground.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SSPART Enterprise">
+  <meta property="og:title" content="SSPART Charts playground | Try every feature | SSPART">
+  <meta property="og:description" content="A full trading chart on sample data. Switch indicators, drawings, orders, alerts, replay, custom scripts and more on or off, then copy the code.">
+  <meta property="og:url" content="https://sspart-enterprise.com/playground.html">
+  <meta property="og:image" content="https://sspart-enterprise.com/resources/brand/og-image.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SSPART_ORG">
+  <link rel="preload" href="resources/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/playground.css?v=2026-12-30a">
+</head>
+<body>
+<header class="pg-head">
+  <a class="pg-logo" href="index.html"><img class="pg-day" src="resources/brand/sspart-logo-header.svg" alt="SSPART home" width="98" height="38"><img class="pg-night" src="resources/brand/sspart-logo-header-night.svg?v=2" alt="SSPART home" width="98" height="38"></a>
+  <h1>Charts playground</h1>
+  <p>Sample data. The companies and prices are made up.</p>
+  <button type="button" id="features" aria-expanded="false" hidden>Features</button>
+  <a class="pg-back" href="charts.html">About SSPART Charts</a>
+</header>
+<main id="playground"><div class="pg-wait" role="status"><p>Loading the chart</p></div></main>
+<noscript><p class="pg-noscript">The playground needs JavaScript. You can still <a href="charts.html">read about SSPART Charts</a>.</p></noscript>
+<script type="module">
+  import('./js/vendor/playground/main.js?v=0.32.0').catch(() => {
+    const box = document.querySelector('.pg-wait');
+    box.innerHTML = "<p>The chart couldn't load. Check your connection and try again.</p><button type=\"button\">Try again</button>";
+    box.querySelector('button').onclick = () => location.reload();
+  });
+</script>
+</body>
+</html>

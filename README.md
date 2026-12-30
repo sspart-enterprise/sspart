@@ -21,6 +21,7 @@ See `tests/README.md`; in short: `cd tests && npm install && npm run setup && np
 - `privacy.html`, `terms.html`, `cookies.html` — legal pages
 - `atlas.html` — the Atlas detail page behind "Know more": market comparison, free and open source. `js/atlas.js` drives its interactive sections and `js/atlas-film.js` its opening film
 - `charts.html` — SSPART Charts, the free chart library. `js/charts-demo.js` runs the live chart on it, `js/vendor/sspart-charts.js` is the engine
+- `playground.html` — the full chart with a switch for each feature; source in `playground/`
 - `contact.html` — enquiry form; visitors need no account
 - `admin.html`, `js/admin.js`, `css/desk.css` — private enquiry desk (sign-in, mobile search, status, comments)
 - `js/config.js` — Supabase URL and publishable key; `js/vendor/supabase.js` is supabase-js 2.118.0
@@ -37,8 +38,24 @@ npx esbuild entry.js --bundle --format=esm --minify --target=es2022 --external:'
 ```
 
 Put the version and licence line back at the top. Raise `?v=` on its import in `js/charts-demo.js`. Then check the numbers on the page (indicators, tools, sizes) against the
-new release. The screenshots show the library's own demo with made-up companies and prices: never real ones. Pass
-`locale="en-US"` and `timeZone="UTC"`: without them the library writes numbers and times for India (1,32,918, 1.41L).
+new release.
+
+The desktop screenshots are the playground at 1440 × 900 with its header and options hidden, saved at 1440, 960 and 720 px wide. They
+show made-up companies and prices: never real ones. Pass `locale` and `timeZone` to every chart: without them the library writes
+numbers and times for India (1,32,918, 1.41L).
+
+## Charts playground
+
+`playground.html` is the full React chart with a switch for each feature. Its source is in `playground/`, and the built files are
+committed in `js/vendor/playground/`, so the site itself needs no build. After a change there, or for a new library version (set it in
+`playground/package.json`):
+
+```bash
+cd playground && npm install && npm run check && npm run build
+```
+
+Then raise `?v=` on `main.js` in `playground.html`. The build empties `js/vendor/playground/` first, so keep nothing else in it.
+Visitors' work is kept until they reload, never stored: the site promises to store only the cookie choice.
 
 ## Enquiry desk setup
 

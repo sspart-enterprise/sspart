@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SSPART Charts | Free trading charts for your product | SSPART</title>
-  <meta name="description" content="Trading charts your team can add to its own product, free for commercial use: 350 indicators and patterns, 86 drawing tools, up to 16 charts on screen, for web, iOS and Android.">
+  <meta name="description" content="Trading charts your team can add to its own product, free for commercial use: 359 indicators and patterns, custom scripts, 86 drawing tools, up to 16 charts on screen, for web, iOS and Android.">
   <!-- head:brand -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="resources/brand/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SSPART Enterprise">
   <meta property="og:title" content="SSPART Charts | Free trading charts for your product | SSPART">
-  <meta property="og:description" content="Trading charts your team can add to its own product, free for commercial use: 350 indicators and patterns, 86 drawing tools, up to 16 charts on screen, for web, iOS and Android.">
+  <meta property="og:description" content="Trading charts your team can add to its own product, free for commercial use: 359 indicators and patterns, custom scripts, 86 drawing tools, up to 16 charts on screen, for web, iOS and Android.">
   <meta property="og:url" content="https://sspart-enterprise.com/charts.html">
   <meta property="og:image" content="https://sspart-enterprise.com/resources/brand/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
@@ -24,13 +24,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@SSPART_ORG">
   <meta name="twitter:title" content="SSPART Charts | Free trading charts for your product | SSPART">
-  <meta name="twitter:description" content="Trading charts your team can add to its own product, free for commercial use: 350 indicators and patterns, 86 drawing tools, up to 16 charts on screen, for web, iOS and Android.">
+  <meta name="twitter:description" content="Trading charts your team can add to its own product, free for commercial use: 359 indicators and patterns, custom scripts, 86 drawing tools, up to 16 charts on screen, for web, iOS and Android.">
   <meta name="twitter:image" content="https://sspart-enterprise.com/resources/brand/og-image.png?v=2">
   <!-- /head:brand -->
   <link rel="preload" href="resources/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-29a">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-30a">
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && CSS.supports('height', '1svh') && [].findLast) document.documentElement.classList.add('pin')</script>
 </head>
 <body class="product-page charts-page" style="--c:#021255;--c-deep:#021255">
@@ -58,7 +58,7 @@
       <h1>Trading charts for your product. Free.</h1>
       <div>
         <p class="lede">SSPART Charts gives your users a full trading chart inside your own web or mobile app. You bring the market data. There's nothing to pay, for companies too.</p>
-        <div class="cx-actions"><button type="button" class="cx-copy" data-copy="npm install @sspart/charts"><code>npm install @sspart/charts</code><span>Copy</span></button><a class="btn" href="#features">See what's inside</a></div>
+        <div class="cx-actions"><a class="btn btn-solid" href="playground.html">Open the playground</a><button type="button" class="cx-copy" data-copy="npm install @sspart/charts"><code>npm install @sspart/charts</code><span>Copy</span></button></div>
       </div>
     </div>
     <div class="cx-demo">
@@ -72,7 +72,7 @@
         </div>
       </div>
       <div class="cx-chart" data-state="waiting">
-        <img class="cx-still" src="resources/screens/charts-live-1440.webp" srcset="resources/screens/charts-live-720.webp 720w, resources/screens/charts-live-1440.webp 1440w" sizes="100vw" alt="A candlestick chart drawn by SSPART Charts" fetchpriority="high" width="1440" height="430">
+        <img class="cx-still" src="resources/screens/charts-live-1440.webp?v=32" srcset="resources/screens/charts-live-720.webp?v=32 720w, resources/screens/charts-live-1440.webp?v=32 1440w" sizes="100vw" alt="A candlestick chart drawn by SSPART Charts" fetchpriority="high" width="1440" height="430">
         <div class="cx-host"></div>
         <a class="cx-mark" href="https://sspart-enterprise.com" aria-label="SSPART Charts, by SSPART Enterprise"><img src="resources/brand/favicon.svg" alt="" width="24" height="23"></a>
       </div>
@@ -83,26 +83,43 @@
     </div>
   </section>
 
+  <!-- Pictures fill 82vw on a phone; 54vw in their sizes picks the 720px file there, which is sharp enough and keeps the first load small. -->
   <section class="cx-inside" id="features">
     <div class="wrap">
-      <div class="cx-lead"><h2>A whole trading terminal, inside your app</h2><p>Watchlist, indicators, drawings, symbol details, saved layouts and bar replay. Turn off any part you don't want.</p></div>
-      <div class="window real cx-shot cx-wide"><div class="shots"><img class="on" src="resources/screens/charts-terminal-1440.webp" srcset="resources/screens/charts-terminal-720.webp 720w, resources/screens/charts-terminal-960.webp 960w, resources/screens/charts-terminal-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 90vw" alt="The full terminal: candles with Bollinger Bands, RSI and MACD, drawing tools on the left and a watchlist on the right" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+      <div class="cx-lead"><h2>A whole trading terminal, inside your app</h2><p>Watchlist, indicators, drawings, orders, alerts, saved layouts and bar replay. Turn off any part you don't want.</p></div>
+      <div class="window real cx-shot cx-wide"><div class="shots"><img class="on" src="resources/screens/charts-terminal-1440.webp?v=32" srcset="resources/screens/charts-terminal-720.webp?v=32 720w, resources/screens/charts-terminal-960.webp?v=32 960w, resources/screens/charts-terminal-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 90vw" alt="The full terminal: candles with Bollinger Bands, RSI and MACD, drawing tools on the left and a watchlist on the right" loading="lazy" decoding="async" width="1440" height="900"></div></div>
 
       <div class="cx-row">
-        <div class="cx-copytext"><h3>350 indicators and patterns</h3><p>Moving averages, RSI, MACD, volume profiles, squeeze momentum, and candlestick and chart patterns that mark themselves. Each one has its own colours, levels and inputs, and can run on a longer interval or another symbol.</p><p>Need one of your own? Define it in code and it joins the list.</p></div>
-        <div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-indicators-1440.webp" srcset="resources/screens/charts-indicators-720.webp 720w, resources/screens/charts-indicators-960.webp 960w, resources/screens/charts-indicators-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 62vw" alt="A chart with a volume profile, a moving average, RSI and squeeze momentum" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+        <div class="cx-copytext"><h3>359 indicators and patterns</h3><p>Moving averages, RSI, MACD, volume profiles, squeeze momentum, and candlestick and chart patterns that mark themselves. Each one has its own colours, levels and inputs, and can run on a longer interval or another symbol.</p><p>Need one of your own? Define it in code and it joins the list.</p></div>
+        <div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-indicators-1440.webp?v=32" srcset="resources/screens/charts-indicators-720.webp?v=32 720w, resources/screens/charts-indicators-960.webp?v=32 960w, resources/screens/charts-indicators-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 62vw" alt="The list of indicators in groups, with a search box" loading="lazy" decoding="async" width="1440" height="900"></div></div>
       </div>
       <div class="cx-row flip">
-        <div class="cx-copytext"><h3>86 drawing tools</h3><p>Trend lines, channels, Fibonacci, Gann, Elliott waves, forecasts, notes and shapes. They snap to prices, undo and redo, and stay with each symbol.</p></div>
-        <div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-drawings-1440.webp" srcset="resources/screens/charts-drawings-720.webp 720w, resources/screens/charts-drawings-960.webp 960w, resources/screens/charts-drawings-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 62vw" alt="A falling channel, a Fibonacci retracement, a supply line and a long position drawn on a chart" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+        <div class="cx-copytext"><h3>Your users write their own</h3><p>The script editor sits beside the chart, with colours, suggestions and faults marked as they type. One click puts the script on the chart.</p><p>The language is small and close to Pine. Scripts are never run as JavaScript, so one user's script can't reach the rest of your app.</p></div>
+        <div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-scripts-1440.webp?v=32" srcset="resources/screens/charts-scripts-720.webp?v=32 720w, resources/screens/charts-scripts-960.webp?v=32 960w, resources/screens/charts-scripts-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 62vw" alt="A script in the editor, and its line with buy and sell marks on the chart" loading="lazy" decoding="async" width="1440" height="900"></div></div>
       </div>
       <div class="cx-row">
-        <div class="cx-copytext"><h3>Orders and alerts on the chart</h3><p>Your users set a stop and a target by dragging lines. Each order goes to your code first, so you place it with your broker. Without that, trading is on paper.</p><p>Alerts can follow a price, an indicator or a drawing.</p></div>
-        <div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-trading-1440.webp" srcset="resources/screens/charts-trading-720.webp 720w, resources/screens/charts-trading-960.webp 960w, resources/screens/charts-trading-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 62vw" alt="An order ticket with a target and a stop drawn as lines, and an alert above the price" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+        <div class="cx-copytext"><h3>86 drawing tools</h3><p>Trend lines, channels, Fibonacci, Gann, Elliott waves, forecasts, notes and shapes. They snap to prices, undo and redo, and stay with each symbol.</p></div>
+        <div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-drawings-1440.webp?v=32" srcset="resources/screens/charts-drawings-720.webp?v=32 720w, resources/screens/charts-drawings-960.webp?v=32 960w, resources/screens/charts-drawings-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 62vw" alt="A falling channel, a Fibonacci retracement, a price level and a long position drawn on a chart" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+      </div>
+      <div class="cx-row flip">
+        <div class="cx-copytext"><h3>Orders on the chart</h3><p>Your users set a stop and a target by dragging lines. Each order goes to your code first, so you place it with your broker. Without that, trading is on paper.</p></div>
+        <div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-trading-1440.webp?v=32" srcset="resources/screens/charts-trading-720.webp?v=32 720w, resources/screens/charts-trading-960.webp?v=32 960w, resources/screens/charts-trading-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 62vw" alt="An order ticket with a target and a stop drawn as lines on the chart" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+      </div>
+      <div class="cx-row">
+        <div class="cx-copytext"><h3>Option chains</h3><p>Strikes, prices and open interest beside the chart, for each expiry your data has. Open interest, max pain and the expected move can be drawn on the chart itself.</p></div>
+        <div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-options-1440.webp?v=32" srcset="resources/screens/charts-options-720.webp?v=32 720w, resources/screens/charts-options-960.webp?v=32 960w, resources/screens/charts-options-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 62vw" alt="An option chain beside a chart, with open interest and max pain drawn at each strike" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+      </div>
+      <div class="cx-row flip">
+        <div class="cx-copytext"><h3>Ask AI about the chart</h3><p>Connect the AI you already use. Your users ask about the whole chart or a part they mark, and the answer appears beside it.</p><p>The chart hands the question and the bars to your code, and sends nothing itself. In this picture a stand-in gives the answer.</p></div>
+        <div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-ask-1440.webp?v=32" srcset="resources/screens/charts-ask-720.webp?v=32 720w, resources/screens/charts-ask-960.webp?v=32 960w, resources/screens/charts-ask-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 62vw" alt="A question about the chart and its answer in the side panel" loading="lazy" decoding="async" width="1440" height="900"></div></div>
       </div>
       <div class="cx-pair">
-        <figure><div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-sixteen-1440.webp" srcset="resources/screens/charts-sixteen-720.webp 720w, resources/screens/charts-sixteen-960.webp 960w, resources/screens/charts-sixteen-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 45vw" alt="Sixteen charts in one layout" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Up to 16 charts together</h3><p>Link their symbol, interval, crosshair and scroll, and save the layout by name.</p></figcaption></figure>
-        <figure><div class="window real cx-shot "><div class="shots"><img class="on" src="resources/screens/charts-footprint-1440.webp" srcset="resources/screens/charts-footprint-720.webp 720w, resources/screens/charts-footprint-960.webp 960w, resources/screens/charts-footprint-1440.webp 1440w" sizes="(max-width: 600px) 82vw, (max-width: 1100px) 480px, 45vw" alt="Footprint candles beside an order book" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Footprint and order book</h3><p>If your data has bid and ask volume, your users can see who traded at each price.</p></figcaption></figure>
+        <figure><div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-alerts-1440.webp?v=32" srcset="resources/screens/charts-alerts-720.webp?v=32 720w, resources/screens/charts-alerts-960.webp?v=32 960w, resources/screens/charts-alerts-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 45vw" alt="Alert lines on the chart, beside the history of an alert that went off" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Alerts, with a history</h3><p>On a price, an indicator or a drawing, with several conditions if needed. The history shows what went off and when.</p></figcaption></figure>
+        <figure><div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-replay-1440.webp?v=32" srcset="resources/screens/charts-replay-720.webp?v=32 720w, resources/screens/charts-replay-960.webp?v=32 960w, resources/screens/charts-replay-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 45vw" alt="A chart stopped in the past, with the replay controls under it" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Bar replay</h3><p>Go back to any bar and play the market forward, step by step or at speed, on every chart at once.</p></figcaption></figure>
+      </div>
+      <div class="cx-pair">
+        <figure><div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-sixteen-1440.webp?v=32" srcset="resources/screens/charts-sixteen-720.webp?v=32 720w, resources/screens/charts-sixteen-960.webp?v=32 960w, resources/screens/charts-sixteen-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 45vw" alt="Sixteen charts in one layout" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Up to 16 charts together</h3><p>Link their symbol, interval, crosshair and scroll, and save the layout by name.</p></figcaption></figure>
+        <figure><div class="window real cx-shot"><div class="shots"><img class="on" src="resources/screens/charts-footprint-1440.webp?v=32" srcset="resources/screens/charts-footprint-720.webp?v=32 720w, resources/screens/charts-footprint-960.webp?v=32 960w, resources/screens/charts-footprint-1440.webp?v=32 1440w" sizes="(max-width: 600px) 54vw, (max-width: 1250px) 480px, 45vw" alt="Footprint candles beside an order book" loading="lazy" decoding="async" width="1440" height="900"></div></div><figcaption><h3>Footprint and order book</h3><p>If your data has bid and ask volume, your users can see who traded at each price.</p></figcaption></figure>
       </div>
       <div class="cx-place">
         <div class="cx-lead"><h3>Numbers and times your users expect</h3><p>Set the country's number format and time zone once, and every price, volume and date follows. The order ticket can use your own names for day and overnight trades. Words on screen are in English.</p></div>
@@ -112,6 +129,7 @@
         <figure><div class="window real cx-shot"><img src="resources/screens/charts-place-in.webp" alt="The same details with the price written 1,32,394.40" loading="lazy" decoding="async" width="885" height="738"></div><figcaption>India</figcaption></figure>
         </div>
       </div>
+      <div class="cx-try"><div><h3>Try all of it, then copy the code</h3><p>The playground is the full chart on sample data. Switch any feature on or off, and it writes the code for what you chose.</p></div><a class="btn btn-solid" href="playground.html">Open the playground</a></div>
       <p class="cx-fine">Screens show sample data. The companies and prices are made up.</p>
     </div>
   </section>
@@ -120,9 +138,9 @@
     <div class="wrap">
       <div class="cx-lead"><h2>Made for phones, not squeezed onto them</h2><p>The React Native version runs the same engine on iOS and Android, with touch controls of its own.</p></div>
       <div class="cx-phone-row">
-        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-chart-780.webp?v=2" srcset="resources/screens/charts-phone-chart-390.webp?v=2 390w, resources/screens/charts-phone-chart-780.webp?v=2 780w" sizes="(max-width: 620px) 70vw, 300px" alt="A phone chart with a moving average and MACD" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>Hold for the crosshair, pinch to zoom</figcaption></figure>
-        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-ticket-780.webp?v=3" srcset="resources/screens/charts-phone-ticket-390.webp?v=3 390w, resources/screens/charts-phone-ticket-780.webp?v=3 780w" sizes="(max-width: 620px) 70vw, 300px" alt="The order ticket as a sheet on a phone" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>Orders in a sheet within reach</figcaption></figure>
-        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-watch-780.webp?v=2" srcset="resources/screens/charts-phone-watch-390.webp?v=2 390w, resources/screens/charts-phone-watch-780.webp?v=2 780w" sizes="(max-width: 620px) 70vw, 300px" alt="A watchlist with small line charts on a phone" loading="lazy" decoding="async" width="780" height="1560"></div><figcaption>A watchlist that opens each chart</figcaption></figure>
+        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-chart-780.webp?v=32" srcset="resources/screens/charts-phone-chart-390.webp?v=32 390w, resources/screens/charts-phone-chart-780.webp?v=32 780w" sizes="(max-width: 620px) 70vw, 300px" alt="A phone chart with a moving average and MACD" loading="lazy" decoding="async" width="780" height="1696"></div><figcaption>Hold for the crosshair, pinch to zoom</figcaption></figure>
+        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-ticket-780.webp?v=32" srcset="resources/screens/charts-phone-ticket-390.webp?v=32 390w, resources/screens/charts-phone-ticket-780.webp?v=32 780w" sizes="(max-width: 620px) 70vw, 300px" alt="The order ticket as a sheet on a phone" loading="lazy" decoding="async" width="780" height="1696"></div><figcaption>Orders in a sheet within reach</figcaption></figure>
+        <figure><div class="cx-phone"><img src="resources/screens/charts-phone-watch-780.webp?v=32" srcset="resources/screens/charts-phone-watch-390.webp?v=32 390w, resources/screens/charts-phone-watch-780.webp?v=32 780w" sizes="(max-width: 620px) 70vw, 300px" alt="A watchlist with small line charts on a phone" loading="lazy" decoding="async" width="780" height="1696"></div><figcaption>A watchlist that opens each chart</figcaption></figure>
       </div>
     </div>
   </section>
@@ -158,7 +176,7 @@ export const feed: Datafeed = {
       <div class="cx-lead"><h2>Try it with a million bars</h2><p>Load them here, on the device you're holding, then drag the chart.</p></div>
       <div class="cx-million" data-state="waiting"><div class="cx-host"></div><button type="button" class="btn btn-solid" id="cx-load">Load 1,000,000 bars</button><a class="cx-mark" href="https://sspart-enterprise.com" aria-label="SSPART Charts, by SSPART Enterprise"><img src="resources/brand/favicon.svg" alt="" width="24" height="23"></a></div>
       <p class="cx-result" id="cx-result" role="status">Sample data, made in your browser. No market data is downloaded.</p>
-      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, and under 3 ms of work for each frame while dragging or each live price. A smooth screen allows about 16 ms. The chart engine alone is a 25 kB download. With every React component it is about 160 kB, before React and MUI.</p>
+      <p class="cx-fine">Our own test, in Chrome on an Apple M4 Pro, with 1,000,000 bars and nine common indicators: about 0.2 s to load, and under 1 ms of work for each frame while dragging or each live price. A smooth screen allows about 16 ms. The chart engine alone is a 28 kB download. With every indicator that loads at the start, the drawings and every React component it is about 180 kB, before React and MUI. The settings windows and the script editor load only when they are opened.</p>
     </div>
   </section>
 
@@ -225,6 +243,8 @@ export function Chart() {
         <details><summary>Do you provide market data?</summary><p>No. You connect your own source and follow its terms. The charts on this page use made-up prices.</p></details>
         <details><summary>Which frameworks does it work with?</summary><p>React and React Native have ready-made components. The engine is plain JavaScript, so it also works in Vue, Svelte, Angular or a page with no framework.</p></details>
         <details><summary>Is this connected to TradingView?</summary><p>No. SSPART Charts is our own engine, built without another chart library, and we're not affiliated with TradingView. It's a library for your product, not a trading site or a data service.</p></details>
+        <details><summary>Can our users bring their Pine scripts?</summary><p>Many need changes first. The script language is close to Pine and covers indicators: inputs, averages, lines, shapes and levels. Strategies, orders and loops aren't supported, and the editor marks each line it can't use.</p></details>
+        <details><summary>Where does Ask AI send data?</summary><p>Wherever you choose. The chart gives your code the question, the bars, and the indicators and drawings on them, and shows the answer you return. Nothing goes to SSPART. If you don't connect an AI, the feature isn't shown.</p></details>
         <details><summary>Does it send our users' data to SSPART?</summary><p>No. The charts run in your app and read from your data source. Layouts and drawings are saved wherever you choose.</p></details>
         <details><summary>Can SSPART connect it for us?</summary><p>Yes, as paid engineering work. We can connect your data and broker, match your brand and build the screens around the charts. <a href="contact.html?product=SSPART%20Charts">Tell us what you're building</a>.</p></details>
       </div>
@@ -309,7 +329,7 @@ export function Chart() {
   n.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
 </script>
 <script src="js/page.js?v=2026-11-11c"></script>
-<script type="module" src="js/charts-demo.js?v=2026-12-26g"></script>
+<script type="module" src="js/charts-demo.js?v=2026-12-30a"></script>
 <script src="js/consent.js?v=2026-11-11a" defer></script>
 </body>
 </html>

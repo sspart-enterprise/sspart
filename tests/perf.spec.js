@@ -4,7 +4,9 @@ const { scrollFrameTimes } = require('./helpers');
 
 const BUDGET = { firstLoadKB: 450, requests: 30, layoutShift: 0.1, largestPaintMs: 2500, scrollMedianMs: 20 };
 
-for (const path of ['/', '/atlas.html', '/charts.html']) test(`${path} first load stays light, fast and stable`, async ({ page, isMobile }) => {
+// The playground is the whole trading terminal, so it has a download limit of its own, just above what it measures.
+const LIMITS = { '/playground.html': { firstLoadKB: 620 } };
+for (const path of ['/', '/atlas.html', '/charts.html', '/playground.html']) test(`${path} first load stays light, fast and stable`, async ({ page, isMobile }) => {
   if (isMobile) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await page.addInitScript(() => {
     window.__lcp = 0; window.__cls = 0;
@@ -18,7 +20,7 @@ for (const path of ['/', '/atlas.html', '/charts.html']) test(`${path} first loa
     return { kb: res.reduce((a, e) => a + (e.transferSize || e.encodedBodySize || 0), 0) / 1024, requests: res.length, lcp: window.__lcp, cls: window.__cls };
   });
   test.info().annotations.push({ type: 'first load', description: `${Math.round(m.kb)} KB, ${m.requests} requests, LCP ${Math.round(m.lcp)} ms, CLS ${m.cls.toFixed(3)}` });
-  expect(m.kb, 'KB downloaded on first load').toBeLessThanOrEqual(BUDGET.firstLoadKB);
+  expect(m.kb, 'KB downloaded on first load').toBeLessThanOrEqual(LIMITS[path]?.firstLoadKB ?? BUDGET.firstLoadKB);
   expect(m.requests, 'requests on first load').toBeLessThanOrEqual(BUDGET.requests);
   expect(m.cls, 'layout shift').toBeLessThanOrEqual(BUDGET.layoutShift);
   expect(m.lcp, 'largest paint (ms)').toBeLessThanOrEqual(BUDGET.largestPaintMs);
