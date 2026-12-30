@@ -16,7 +16,7 @@ const { metafile } = await build({
   chunkNames: 'part-[hash]',
   legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
-  banner: { js: '/*! SSPART Charts playground: @sspart/charts 0.32.0. SSPART Charts License: keep the SSPART mark visible and linked. Source: playground/ */' },
+  banner: { js: '/*! SSPART Charts playground: @sspart/charts 0.32.1. SSPART Charts License: keep the SSPART mark visible and linked. Source: playground/ */' },
   metafile: true,
 });
 const total = Object.values(metafile.outputs).reduce((a, o) => a + o.bytes, 0);

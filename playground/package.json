@@ -11,9 +11,9 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@mui/material": "9.6.0",
-    "@sspart/charts": "0.32.0",
-    "@sspart/core": "0.32.0",
-    "@sspart/ui": "0.32.0",
+    "@sspart/charts": "0.32.1",
+    "@sspart/core": "0.32.1",
+    "@sspart/ui": "0.32.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-window": "2.5.7"

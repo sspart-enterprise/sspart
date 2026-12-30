@@ -89,8 +89,7 @@ const withLayout = (s: Start, layout: TradingChartState['layout']): Start => {
     return back ? { ...c, chart: { ...c.chart!, plugins: { ...plugins, studies: back } } } : c;
   });
   tucked.forEach((_, k) => !crowd && tucked.delete(k));
-  // '' and not null: 0.32.0 reads a saved null as "the app's first panel".
-  return { ...s, layout, active: 0, sizes: undefined, cells, ...(crowd && { panel: '' }) };
+  return { ...s, layout, active: 0, sizes: undefined, cells, ...(crowd && { panel: null }) };
 };
 const withType = (s: Start, type: ChartType): Start => ({ ...s, cells: s.cells!.map((c, i) => (i === (s.active ?? 0) ? { ...c, chart: { ...c.chart!, type, ...(type === 'footprint' && { volume: false }) } } : c)) });
 const begin = (start: Preset, layout?: TradingChartState['layout'], type?: ChartType): Start => {
