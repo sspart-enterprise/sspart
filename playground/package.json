@@ -1,0 +1,27 @@
+{
+  "name": "sspart-charts-playground",
+  "private": true,
+  "description": "Source of playground.html: every feature of @sspart/charts on sample data. `npm run build` writes js/vendor/playground/.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "@sspart/charts": "0.32.0",
+    "@sspart/core": "0.32.0",
+    "@sspart/ui": "0.32.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-window": "2.5.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1663,10 +1663,14 @@ main > .sv-film:first-child { margin-top: calc(-1 * var(--head-h, 72px) - 1px); 
 .cx-intro h1 { margin: 0; max-width: 13ch; color: var(--c); }
 .cx-intro .lede { margin: 0; max-width: 50ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
 .cx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.charts-page main .btn-solid { background: var(--c); } .charts-page main .btn-solid:hover { background: #0a2280; }
 .cx-copy { display: inline-flex; align-items: center; gap: 16px; max-width: 100%; padding: 12px 12px 12px 20px; border: 0; border-radius: 999px; background: var(--c); color: #fff; font: 500 0.95rem var(--font); text-align: left; cursor: pointer; }
 .cx-copy code { overflow-wrap: anywhere; }
 .cx-copy span { flex: none; min-width: 5em; padding: 5px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.16); text-align: center; font-size: 0.85rem; }
 .cx-copy:hover span { background: rgb(255 255 255 / 0.28); }
+/* beside the main button, the install command is the quieter of the two */
+.cx-actions .cx-copy { padding: 7px 7px 7px 20px; background: #fff; color: var(--c); box-shadow: inset 0 0 0 1px var(--line); }
+.cx-actions .cx-copy span { background: rgb(2 18 85 / 0.08); } .cx-actions .cx-copy:hover span { background: rgb(2 18 85 / 0.16); }
 .charts-page code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
 /* the live chart runs edge to edge */
 .cx-demo { margin-top: clamp(28px, 3.4vw, 48px); border-block: 1px solid var(--line); background: #fff; color: var(--text); }
@@ -1708,6 +1712,8 @@ main > .sv-film:first-child { margin-top: calc(-1 * var(--head-h, 72px) - 1px); 
 .cx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(64px, 8vw, 120px); }
 .cx-pair figure, .cx-phone-row figure { margin: 0; }
 .cx-pair figcaption { margin-top: 24px; }
+.cx-try { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; margin-top: clamp(64px, 8vw, 120px); padding: clamp(24px, 3.4vw, 48px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.cx-try p { margin-top: 10px; max-width: 56ch; color: var(--muted); font-size: 1.05rem; }
 .cx-place { margin-top: clamp(64px, 8vw, 120px); } .cx-place .cx-lead { margin-bottom: 32px; }
 .cx-place-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
 .cx-place figure { margin: 0; } .cx-place .cx-shot { padding-bottom: 14px; background: #fff; } .cx-place img { display: block; width: 100%; height: auto; } .cx-place figcaption { margin-top: 14px; font-weight: 600; }
