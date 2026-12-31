@@ -33,7 +33,7 @@
 <main id="playground"><div class="pg-wait" role="status"><p>Loading the chart</p></div></main>
 <noscript><p class="pg-noscript">The playground needs JavaScript. You can still <a href="charts.html">read about SSPART Charts</a>.</p></noscript>
 <script type="module">
-  import('./js/vendor/playground/main.js?v=0.32.1').catch(() => {
+  import('./js/vendor/playground/main.js?v=0.32.2').catch(() => {
     const box = document.querySelector('.pg-wait');
     box.innerHTML = "<p>The chart couldn't load. Check your connection and try again.</p><button type=\"button\">Try again</button>";
     box.querySelector('button').onclick = () => location.reload();
